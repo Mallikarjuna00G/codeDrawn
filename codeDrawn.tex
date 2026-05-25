@@ -1,0 +1,12 @@
+\documentclass[tikz, border=5pt]{standalone}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\begin{document}
+    \begin{tikzpicture}
+        \node[circle, fill=blue, text=white, minimum size=1cm] (A) {A};
+        \node[circle, fill=red, text=white, minimum size=1cm, right=1cm of A] (B) {B};
+        \draw[->, thick] (A) -- (B);
+    \end{tikzpicture}
+\end{document}
