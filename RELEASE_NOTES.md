@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.5.0 (2026-05-25)
+
+### Highlights
+- **Draw.io File / Document Shape**: Redesigned node `B` to resemble a standard Draw.io document shape with a 3D folded corner.
+- **Top-left Label with Word-wrapping**: Placed the file label inside the top-left margin of the box and configured line wrapping (`text width=2.6cm`, `align=left`) to prevent overflow across the folded corner.
+
+---
+
 ## Release v0.4.0 (2026-05-25)
 
 ### Highlights

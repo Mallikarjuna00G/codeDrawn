@@ -4,6 +4,10 @@
 
 ### Entries
 
+#### 19:40 - Draw.io File Shape & Aligned Labels
+Implemented a custom document/file shape for node `B` featuring a folded top-right corner. The main body is a custom path, and the corner fold is drawn as an overlapping shaded triangle.
+Positioned the label inside the top-left corner (`anchor=north west`). To accommodate long filenames (e.g. `main.cppjkasdad ashdadasd`) without overlapping the folded corner, we increased node `B`'s `inner sep` padding to `25pt` and set the label's `text width` to `2.6cm` with `align=left` for clean line breaks.
+
 #### 18:50 - Word Wrapping in Folder Labels
 Addressed an issue with long labels overflowing the folder tab. By adding `text width=3.2cm` and `align=left` to the folder label node, we enabled automatic line breaking. Initially tried setting `\hyphenpenalty=10000` (both in TikZ options and inside the text block), but encountered compiler parsing limitations and layout issues. Resolved by importing the `hyphenat` package with the `[none]` option in the preamble to globally disable hyphenation, ensuring text wraps strictly at space boundaries.
 

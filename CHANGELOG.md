@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-05-25
+### Changed
+- Replaced node `B`'s rectangular layout with a custom Draw.io-style file/document shape featuring a 3D folded corner (dog-ear).
+- Positioned the file label `B` inside the top-left of the document layer with a `text width` of `2.6cm` and `align=left` to wrap long names cleanly.
+
 ## [0.4.0] - 2026-05-25
 ### Changed
 - Converted node `A` from a standard circle to a custom UML package / folder shape (main fitting body + top-left tab).
