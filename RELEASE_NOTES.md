@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.3.0 (2026-05-25)
+
+### Highlights
+- **Reversed Layer Numbering**: Standardized the layer stack hierarchy so that `level0` is the bottom-most layer (deepest background) and higher numbers correspond to frontmost layers.
+- **Improved Code Consistency**: Realigned node rendering scopes to map correctly to this reversed hierarchy.
+
+---
+
 ## Release v0.2.0 (2026-05-25)
 
 ### Highlights

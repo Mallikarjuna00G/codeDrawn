@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 17:45 - Reversing Layer Numbering
+Reversed the layer numbering schema to make it more intuitive. Instead of descending level numbers where level 5 was the bottom, `level0` is now the bottom-most layer, and `level4` (and `main`) are the top-most layers. Re-fit all nodes to match this hierarchy.
+
 #### 17:00 - Implementing TikZ Background Layers
 Investigated how to draw node `A` behind node `C` using the `backgrounds` TikZ library. Successfully wrapped the background node in `on background layer` scope.
 

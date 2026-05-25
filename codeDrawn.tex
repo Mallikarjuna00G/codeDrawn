@@ -3,13 +3,13 @@
 \usepackage{tikz}
 \usetikzlibrary{positioning, backgrounds, fit}
 
-% Declare 5 custom layers + main
-\pgfdeclarelayer{level5}
-\pgfdeclarelayer{level4}
-\pgfdeclarelayer{level3}
-\pgfdeclarelayer{level2}
+% Declare 5 custom layers + main (level0 is deepest, level4 is top-most custom layer)
+\pgfdeclarelayer{level0}
 \pgfdeclarelayer{level1}
-\pgfsetlayers{level5, level4, level3, level2, level1, main}
+\pgfdeclarelayer{level2}
+\pgfdeclarelayer{level3}
+\pgfdeclarelayer{level4}
+\pgfsetlayers{level0, level1, level2, level3, level4, main}
 
 % TikZ style to use 'on layer=name' inside scopes
 \tikzset{
@@ -24,8 +24,8 @@
         % Node at the center/front (on main layer)
         \node [draw=green, fill=yellow, minimum size=1cm] (E) {E};
 
-        % Level 1 background (contains E)
-        \begin{scope}[on layer=level1]
+        % Level 3 background (contains E)
+        \begin{scope}[on layer=level3]
             \node [draw=blue, fill=cyan, fit=(E)] (D) {D};
         \end{scope}
 
@@ -34,13 +34,13 @@
             \node [draw=red, fill=pink, fit=(D)] (C) {C};
         \end{scope}
 
-        % Level 3 background (contains C)
-        \begin{scope}[on layer=level3]
+        % Level 1 background (contains C)
+        \begin{scope}[on layer=level1]
             \node [draw=orange, fill=orange!30, fit=(C)] (B) {B};
         \end{scope}
 
-        % Level 4 background (contains B)
-        \begin{scope}[on layer=level4]
+        % Level 0 background (contains B - bottom-most)
+        \begin{scope}[on layer=level0]
             \node [circle, fill=purple, text=white, fit=(B)] (A) {A};
         \end{scope}
     \end{tikzpicture}
