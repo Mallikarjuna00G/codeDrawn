@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-05-25
+### Added
+- Added support for multiple files nested side-by-side (`main.cpp` and `example.cpp`) inside the main `codeDrawn` folder.
+- Configured folder `A` to dynamically fit both nested files using `fit=(B) (B2)`.
+
 ## [0.5.0] - 2026-05-25
 ### Changed
 - Replaced node `B`'s rectangular layout with a custom Draw.io-style file/document shape featuring a 3D folded corner (dog-ear).

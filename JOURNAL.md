@@ -4,6 +4,10 @@
 
 ### Entries
 
+#### 19:50 - Nesting Multiple File Shapes in a Folder
+Tested layout scalability by adding a second document node `B2` (`example.cpp`) positioned to the right of `B` using `right=of B`.
+Updated folder `A`'s fitting bounds to `fit=(B) (B2)` to dynamically wrap around both file nodes side-by-side. Changed the folder label to `codeDrawn`. The layout remains fully responsive and nested correctly.
+
 #### 19:40 - Draw.io File Shape & Aligned Labels
 Implemented a custom document/file shape for node `B` featuring a folded top-right corner. The main body is a custom path, and the corner fold is drawn as an overlapping shaded triangle.
 Positioned the label inside the top-left corner (`anchor=north west`). To accommodate long filenames (e.g. `main.cppjkasdad ashdadasd`) without overlapping the folded corner, we increased node `B`'s `inner sep` padding to `25pt` and set the label's `text width` to `2.6cm` with `align=left` for clean line breaks.

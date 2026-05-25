@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.6.0 (2026-05-25)
+
+### Highlights
+- **Multi-file Nesting**: Added support for drawing multiple separate files (`main.cpp` and `example.cpp`) side-by-side.
+- **Dynamic Folder Fitting**: Scaled the outer `codeDrawn` folder layout using `fit=(B) (B2)` to envelope all containing files dynamically.
+
+---
+
 ## Release v0.5.0 (2026-05-25)
 
 ### Highlights

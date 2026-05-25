@@ -47,18 +47,33 @@
                 ([xshift=-0.4cm]B.north east) |- ([yshift=-0.4cm]B.north east) -- cycle;
             % File label
             \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
-                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B.north west) {main.cppjkasdad ashdadasd};
+                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B.north west) {main.cpp};
+        \end{scope}
+
+        \begin{scope}[on layer=level1]
+            % B coordinates defined by fitting C
+            \node [fit=(C), inner sep=25pt, right=of B] (B2) {};
+            % Draw the file/document shape
+            \draw[draw=orange, fill=orange!30] 
+                (B2.south west) -- (B2.north west) -- ([xshift=-0.4cm]B2.north east) 
+                -- ([yshift=-0.4cm]B2.north east) -- (B2.south east) -- cycle;
+            % Draw the folded corner (dog-ear)
+            \draw[draw=orange, fill=orange!10] 
+                ([xshift=-0.4cm]B2.north east) |- ([yshift=-0.4cm]B2.north east) -- cycle;
+            % File label
+            \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
+                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B2.north west) {example.cpp};
         \end{scope}
 
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
             % Main folder/package body
-            \node [draw=purple!80!black, fill=purple!20, fit=(B), inner sep=15pt] (A) {};
+            \node [draw=purple!80!black, fill=purple!20, fit=(B) (B2), inner sep=15pt] (A) {};
             % Folder/package tab at the top-left
             \node [draw=purple!80!black, fill=purple!20, anchor=south west, 
                    minimum height=0.4cm, minimum width=1.2cm, xshift=2pt, 
                    yshift=-0.5\pgflinewidth, font=\bfseries,
-                   text width=3.2cm, align=left] at (A.north west) {Aasdadaasdfasdf sdfsdfsdfasd sdfasdfasdfasdfas};
+                   text width=3.2cm, align=left] at (A.north west) {codeDrawn};
         \end{scope}
     \end{tikzpicture}
 \end{document}
