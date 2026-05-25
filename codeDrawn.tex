@@ -1,12 +1,47 @@
 \documentclass[tikz, border=5pt]{standalone}
 
 \usepackage{tikz}
-\usetikzlibrary{positioning}
+\usetikzlibrary{positioning, backgrounds, fit}
+
+% Declare 5 custom layers + main
+\pgfdeclarelayer{level5}
+\pgfdeclarelayer{level4}
+\pgfdeclarelayer{level3}
+\pgfdeclarelayer{level2}
+\pgfdeclarelayer{level1}
+\pgfsetlayers{level5, level4, level3, level2, level1, main}
+
+% TikZ style to use 'on layer=name' inside scopes
+\tikzset{
+    on layer/.style={
+        execute at begin scope={\pgfonlayer{#1}},
+        execute at end scope={\endpgfonlayer}
+    }
+}
 
 \begin{document}
     \begin{tikzpicture}
-        \node[circle, fill=blue, text=white, minimum size=1cm] (A) {A};
-        \node[circle, fill=red, text=white, minimum size=1cm, right=1cm of A] (B) {B};
-        \draw[->, thick] (A) -- (B);
+        % Node at the center/front (on main layer)
+        \node [draw=green, fill=yellow, minimum size=1cm] (E) {E};
+
+        % Level 1 background (contains E)
+        \begin{scope}[on layer=level1]
+            \node [draw=blue, fill=cyan, fit=(E)] (D) {D};
+        \end{scope}
+
+        % Level 2 background (contains D)
+        \begin{scope}[on layer=level2]
+            \node [draw=red, fill=pink, fit=(D)] (C) {C};
+        \end{scope}
+
+        % Level 3 background (contains C)
+        \begin{scope}[on layer=level3]
+            \node [draw=orange, fill=orange!30, fit=(C)] (B) {B};
+        \end{scope}
+
+        % Level 4 background (contains B)
+        \begin{scope}[on layer=level4]
+            \node [circle, fill=purple, text=white, fit=(B)] (A) {A};
+        \end{scope}
     \end{tikzpicture}
 \end{document}
