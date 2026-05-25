@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.4.0 (2026-05-25)
+
+### Highlights
+- **UML Package / Folder representation**: Replaced the circular shape for node `A` with a custom-built, two-part folder structure (fitting main container + top-left label tab) commonly used in UML/Draw.io package diagrams.
+- **Word-wrapped Folder Labels**: Enabled auto-wrapping at word boundaries on folder labels using `text width`, `align=left`, and the `hyphenat` package to globally disable hyphenation, ensuring long text wraps nicely without hyphenation or mid-word breaks.
+
+---
+
 ## Release v0.3.0 (2026-05-25)
 
 ### Highlights

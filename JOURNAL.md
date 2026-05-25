@@ -4,6 +4,12 @@
 
 ### Entries
 
+#### 18:50 - Word Wrapping in Folder Labels
+Addressed an issue with long labels overflowing the folder tab. By adding `text width=3.2cm` and `align=left` to the folder label node, we enabled automatic line breaking. Initially tried setting `\hyphenpenalty=10000` (both in TikZ options and inside the text block), but encountered compiler parsing limitations and layout issues. Resolved by importing the `hyphenat` package with the `[none]` option in the preamble to globally disable hyphenation, ensuring text wraps strictly at space boundaries.
+
+#### 17:50 - UML Package/Folder Shape Style
+Replaced node `A`'s circular layout with a custom folder/package representation. Since TikZ has no native "folder" shape in its standard libraries, implemented a multi-node composite layout: a main fitting rectangle box and an overlapping top-left label tab. Standardized styling to use purple borders and semi-transparent fills.
+
 #### 17:45 - Reversing Layer Numbering
 Reversed the layer numbering schema to make it more intuitive. Instead of descending level numbers where level 5 was the bottom, `level0` is now the bottom-most layer, and `level4` (and `main`) are the top-most layers. Re-fit all nodes to match this hierarchy.
 
