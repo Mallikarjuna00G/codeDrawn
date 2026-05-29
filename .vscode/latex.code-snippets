@@ -1,0 +1,49 @@
+{
+    "TikZ Include Block": {
+        "prefix": "tkinc, tikz-include",
+        "body": [
+            "\\begin{scope}[on layer=level3]",
+            "    \\begin{scope}[on layer=level4]",
+            "        \\node (${1:node_name}) [anchor=north, at={(${2:anchor})}] {\\usebox{\\${3:savebox_name}}};",
+            "    \\end{scope}",
+            "    \\drawIncludeBlock{${1:node_name}Block}{${1:node_name}}",
+            "\\end{scope}"
+        ],
+        "description": "Create a layered preprocessor include block with macro drawing call"
+    },
+    "TikZ File Box Container": {
+        "prefix": "tkfile, tikz-file",
+        "body": [
+            "\\begin{scope}[on layer=level1]",
+            "    \\node [fit=(${1:content_nodes}), style_fileBox] (${2:file_node_name}) {};",
+            "    \\drawFileOutline{${2:file_node_name}}",
+            "    \\node[style_fileLabel] at (${2:file_node_name}.north west) {${3:filename.cpp}};",
+            "\\end{scope}"
+        ],
+        "description": "Create a file box container fitting multiple inner nodes with outline and label"
+    },
+    "C++ Listings Savebox": {
+        "prefix": "cppbox, tikz-cppbox",
+        "body": [
+            "\\newsavebox{\\${1:boxName}}",
+            "\\begin{lrbox}{\\${1:boxName}}",
+            "\\begin{lstlisting}${2:[firstnumber=1]}",
+            "${TM_SELECTED_TEXT:$3}",
+            "\\end{lstlisting}",
+            "\\end{lrbox}"
+        ],
+        "description": "Create a listings savebox wrapping the selected C++ code"
+    },
+    "TikZ Function Block": {
+        "prefix": "tkfunc, tikz-func",
+        "body": [
+            "\\begin{scope}[on layer=level3]",
+            "    \\begin{scope}[on layer=level4]",
+            "        \\node (${1:node_name}) [anchor=north, at={([yshift=${3:-45pt}]${2:anchor_node}.south)}] {\\usebox{\\${4:savebox_name}}};",
+            "    \\end{scope}",
+            "    \\node (${5:${1}_funcBlock}) [style_functionBlock, fit=(${1})] {};",
+            "\\end{scope}"
+        ],
+        "description": "Create a layered function block with a style_functionBlock container"
+    }
+}

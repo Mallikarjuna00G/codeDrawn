@@ -58,6 +58,7 @@
 \begin{document}
     \input{example_cpp}
     \input{include/add_hpp}
+    \input{include/sub_hpp}
     \input{src/add_cpp}
 
     \begin{tikzpicture}
@@ -67,6 +68,7 @@
         % 2. Draw includes folder & add.hpp
         \coordinate (include_folder_top) at ([yshift=-4.0cm]codeDrawn_folder_top);
         \input{include/add_hpp_tex}
+        \input{include/sub_hpp_tex}
         \input{include/include_folder}
 
         % 3. Draw src folder & add.cpp
@@ -106,6 +108,7 @@
         \input{example2_cpp_edges}
         % Control/file flow arrows for add.hpp and add.cpp
         \input{include/add_hpp_edges}
+        \input{include/sub_hpp_edges}
         \input{src/add_cpp_edges}
     \end{tikzpicture}
 \end{document}

@@ -1,5 +1,14 @@
 # Release Notes
 
+## Release v0.16.0 (2026-05-29)
+
+### Highlights
+- **Workspace-Level Editor Snippets**: Added a customized code snippets configuration file containing macros for include blocks (`tkinc`), file container boxes (`tkfile`), C++ Listings saveboxes (`cppbox` with selection wrapping), and TikZ function blocks (`tkfunc`) to standardise and accelerate diagramming.
+- **Created sub.hpp Diagram Structure**: Integrated a brand new `sub.hpp` diagram component into the `include` folder, creating separate files for the listings data, layout container, and flow connections.
+- **Side-by-Side Header Layout**: Configured the headers `add.hpp` and `sub.hpp` to render side-by-side (using a horizontal offset) and dynamically expanded the `include` folder to wrap them both.
+
+---
+
 ## Release v0.15.0 (2026-05-29)
 
 ### Highlights

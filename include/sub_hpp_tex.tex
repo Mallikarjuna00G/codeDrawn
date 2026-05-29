@@ -1,0 +1,41 @@
+\coordinate (sub_hpp_top) at ([xshift=24cm]add_hpp_file.east);
+
+\begin{scope}[on layer=level2]
+    \begin{scope}[on layer=level3]
+        \begin{scope}[on layer=level4]
+            \node (sub_hpp_headerGuardOne) [anchor=north, at={(sub_hpp_top)}] {\usebox{\subHppHeaderGuardOne}};
+        \end{scope}
+        \drawIncludeBlock{sub_hpp_headerGuardOneBlock}{sub_hpp_headerGuardOne}
+    \end{scope}
+
+    \begin{scope}[on layer=level3]
+        \begin{scope}[on layer=level4]
+            \node (sub_hpp_headerGuardTwo) [anchor=north, at={([yshift=-45pt]sub_hpp_headerGuardOne.south)}] {\usebox{\subHppHeaderGuardTwo}};
+        \end{scope}
+        \drawIncludeBlock{sub_hpp_headerGuardTwoBlock}{sub_hpp_headerGuardTwo}
+    \end{scope}
+
+    \begin{scope}[on layer=level3]
+        \begin{scope}[on layer=level4]
+            \node (sub_hpp_funcDecl1) [anchor=north, at={([yshift=-45pt]sub_hpp_headerGuardTwoBlock.south)}] {\usebox{\subHppfuncDecl}};
+        \end{scope}
+        \node (sub_hpp_funcDecl1_funcBlock) [style_functionBlock, fit=(sub_hpp_funcDecl1)] {};
+    \end{scope}
+
+    \begin{scope}[on layer=level3]
+        \begin{scope}[on layer=level4]
+            \node (sub_hpp_headerGuardThree) [anchor=north, at={([yshift=-45pt]sub_hpp_funcDecl1_funcBlock.south)}] {\usebox{\subHppHeaderGuardThree}};
+        \end{scope}
+        \drawIncludeBlock{sub_hpp_headerGuardThreeBlock}{sub_hpp_headerGuardThree}
+    \end{scope}
+    
+    %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+    \node [fit=(sub_hpp_headerGuardOne)
+    (sub_hpp_headerGuardTwo)
+    (sub_hpp_funcDecl1_funcBlock)
+    (sub_hpp_headerGuardThree)
+    , style_fileBox] (sub_hpp_file) {};
+    \drawFileOutline{sub_hpp_file}
+    \node[style_fileLabel] at (sub_hpp_file.north west) {sub.hpp};
+\end{scope}

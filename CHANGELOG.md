@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - 2026-05-29
+### Added
+- Configured a workspace-level snippets file at `.vscode/latex.code-snippets` with customizable shortcuts for TikZ includes (`tkinc`), TikZ file containers (`tkfile`), C++ Listings saveboxes (`cppbox`) with `$TM_SELECTED_TEXT` selection support, and TikZ function blocks (`tkfunc`).
+- Created `include/sub_hpp.tex` declaring listings saveboxes for the `sub.hpp` preprocessor guards and function declaration.
+- Created `include/sub_hpp_tex.tex` rendering the `sub.hpp` file container with two preprocessor blocks, a function block, and an end-guard block.
+- Created `include/sub_hpp_edges.tex` drawing preprocessor and function flow arrows within `sub.hpp`.
+
+### Changed
+- Replaced the folder label tab `includes` in `include/include_folder.tex` with `include` to match the subdirectory name.
+- Updated `include/include_folder.tex` to dynamically fit both `add_hpp_file` and `sub_hpp_file` side-by-side using the `fit` list.
+- Included `include/sub_hpp.tex` and `include/sub_hpp_tex.tex` inside the main tikzpicture in `codeDrawn.tex`.
+
 ## [0.15.0] - 2026-05-29
 ### Added
 - Created a custom LaTeX command `\drawFileOutline` inside `cpp_styles.tex` to encapsulate the drawing commands for file/document outline shapes with dog-ear corners.

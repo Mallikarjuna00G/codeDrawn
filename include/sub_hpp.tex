@@ -1,0 +1,27 @@
+\newsavebox{\subHppHeaderGuardOne}
+\begin{lrbox}{\subHppHeaderGuardOne}
+\begin{lstlisting}[firstnumber=1]
+#ifndef SUB_HPP
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\subHppHeaderGuardTwo}
+\begin{lrbox}{\subHppHeaderGuardTwo}
+\begin{lstlisting}
+#define SUB_HPP
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\subHppfuncDecl}
+\begin{lrbox}{\subHppfuncDecl}
+\begin{lstlisting}
+int sub(int a, int b);
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\subHppHeaderGuardThree}
+\begin{lrbox}{\subHppHeaderGuardThree}
+\begin{lstlisting}
+#endif    // SUB_HPP
+\end{lstlisting}
+\end{lrbox}

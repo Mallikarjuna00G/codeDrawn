@@ -4,6 +4,11 @@
 
 ### Entries
 
+#### 22:30 - Release v0.16.0: Adding sub.hpp Diagram and Workspace Snippets
+* **Workspace Snippets configuration**: Created `.vscode/latex.code-snippets` with custom prefix mappings to quickly generate TikZ include blocks (`tkinc`), file container boxes (`tkfile`), C++ Listings saveboxes (`cppbox`) with selected text wrapper (`$TM_SELECTED_TEXT`), and TikZ function blocks (`tkfunc`).
+* **Created sub.hpp Layout and Edges**: Created `sub_hpp.tex` for C++ savebox declarations, `sub_hpp_tex.tex` for the diagram file container, and `sub_hpp_edges.tex` for file flow arrows inside `sub.hpp`.
+* **Side-by-Side Header Layout**: Positioned `sub_hpp_file` to the east of `add_hpp_file` inside the `include` folder. Updated `include_folder.tex` to change the tab label to `include` and automatically fit both header files side-by-side.
+
 #### 21:12 - Release v0.15.0: Reusable Macro-based File Outline Refactoring
 * **Reusable File Outline Macro**: Defined a central reusable `\drawFileOutline` command in `cpp_styles.tex` to draw file document shapes with folded page corners.
 * **Refactored File Outlines**: Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `main_cpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use the new macro, replacing 5 duplicated multi-line outline drawing code blocks with clean, single-line macro calls.
