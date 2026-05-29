@@ -1,0 +1,59 @@
+\newsavebox{\headerIncludeBox}
+\begin{lrbox}{\headerIncludeBox}
+\begin{lstlisting}
+#include <iostream>
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\lineSpace}
+\begin{lrbox}{\lineSpace}
+\begin{lstlisting}
+   
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\mainDeclarationBox}
+\begin{lrbox}{\mainDeclarationBox}
+\begin{lstlisting}
+int main() {
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\coutHelloBox}
+\begin{lrbox}{\coutHelloBox}
+\begin{lstlisting}
+    std::cout << "Hello, World!" << std::endl;
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\coutExplainBox}
+\begin{lrbox}{\coutExplainBox}
+\begin{minipage}{14cm}
+\begin{lstlisting}
+    std::cout << "Because of the missing backslashes, LaTeX threw the ! Missing control sequence inserted. error.
+
+The Fix
+I have corrected the declarations by adding the backslash:
+
+latex
+\newsavebox{\headerIncludeBox}
+\newsavebox{\lineSpace}
+\newsavebox{\functionMainBox}
+The document now compiles successfully, and the updated PDF and PNG previews have been generated in your build/ directory!" << std::endl;
+\end{lstlisting}
+\end{minipage}
+\end{lrbox}
+
+\newsavebox{\returnBox}
+\begin{lrbox}{\returnBox}
+\begin{lstlisting}
+    return 0;
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\closeBraceBox}
+\begin{lrbox}{\closeBraceBox}
+\begin{lstlisting}
+}
+\end{lstlisting}
+\end{lrbox}

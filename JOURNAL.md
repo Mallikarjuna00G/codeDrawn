@@ -4,6 +4,12 @@
 
 ### Entries
 
+#### 12:05 - Granular Savebox Splitting & Listings Fixes
+* **Savebox Splitting**: Split `\functionMainBox` into five separate saveboxes in `example_cpp.tex` to align `int main() {`, `std::cout` statements, `return 0;`, and `}` as individual layout elements in the diagram.
+* **Layout Left-alignment**: Replaced the center-aligning `below=of` positioning for code blocks with left-aligned `anchor=north west, at={(prev.south west)}` offsets to ensure a clean, natural code look.
+* **Line Wrapping & Visible Spaces**: Fixed a line-wrapping bug inside strings by setting `showstringspaces=false` and `linewidth=\linewidth`. Added a `PreSet` listings hook `\lst@AddToHook{PreSet}{\hyphenpenalty=50\exhyphenpenalty=50}` to reset the hyphenation block from the `hyphenat[none]` package inside code blocks.
+* **Syntax Highlighting**: Configured color styling (`keywordstyle`, `commentstyle`, `stringstyle`, `directivestyle`) inside `\lstset` for C++ formatting.
+
 #### 11:20 - nested scopes for file blocks
 Reorganized the `codeDrawn.tex` TikZ tree structure. Nested the inner `level2` scope (which draws file code/contents) directly inside the outer `level1` scope (which defines the file boundary and outline shape). This cleanly scopes each file's drawing logic together as a single block in the LaTeX source.
 

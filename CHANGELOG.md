@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.2] - 2026-05-29
+### Added
+- Added `example_cpp.tex` containing C++ code block saveboxes.
+- Enabled listings syntax highlighting with colors for C++ keywords, comments, strings, and preprocessor directives.
+- Added `showstringspaces=false` and `linewidth=\linewidth` to listings settings.
+- Added a listings hook to restore normal hyphenation penalties inside code blocks, resolving a conflict with the `hyphenat[none]` package option.
+
+### Changed
+- Split the single `\functionMainBox` savebox into five separate saveboxes (`\mainDeclarationBox`, `\coutHelloBox`, `\coutExplainBox`, `\returnBox`, `\closeBraceBox`).
+- Left-aligned the C++ code blocks inside the file shape outlines using absolute anchor positioning instead of center-aligning.
+- Wrapped the long explanation string box in a `14cm` minipage to enforce correct word wrapping.
+
 ## [0.8.1] - 2026-05-29
 ### Changed
 - Nested the inner `level2` content scopes inside their respective outer `level1` file outline scopes to improve code organization.

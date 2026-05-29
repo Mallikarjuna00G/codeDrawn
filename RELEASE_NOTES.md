@@ -1,5 +1,15 @@
 # Release Notes
 
+## Release v0.8.2 (2026-05-29)
+
+### Highlights
+- **Granular Savebox Splitting**: Split the single monolithic C++ main function box into five granular saveboxes to allow fine-grained layout control and absolute alignment of code lines.
+- **Syntax Highlighting**: Activated C++ syntax coloring in listings for keywords, comments, strings, and preprocessor directives.
+- **Improved Code Wrapping & Spacing**: Enabled auto-wrapping for long string literals using a `14cm` minipage and fixed a line-breaking conflict caused by the `hyphenat[none]` package. Disabled visible string space placeholders (`␣`).
+- **Left-aligned Code Layout**: Realigned individual code lines to anchor to the left margin of the file containers instead of center-aligning.
+
+---
+
 ## Release v0.8.1 (2026-05-29)
 
 ### Highlights

@@ -3,6 +3,9 @@
 \usepackage{tikz}
 \usepackage[none]{hyphenat}
 \usepackage{listings}
+\makeatletter
+\lst@AddToHook{PreSet}{\hyphenpenalty=50\exhyphenpenalty=50}
+\makeatother
 \usetikzlibrary{positioning, backgrounds, fit}
 
 % Configure listings for C++
@@ -10,7 +13,14 @@
     language=C++,
     basicstyle=\ttfamily\small,
     columns=fullflexible,
-    keepspaces=true
+    keepspaces=true,
+    breaklines=true,
+    keywordstyle=\color{blue}\bfseries,
+    commentstyle=\color{green!50!black}\itshape,
+    stringstyle=\color{purple!80!black},
+    directivestyle=\color{purple},
+    showstringspaces=false,
+    linewidth=\linewidth
 }
 
 % Declare 5 custom layers + main (level0 is deepest, level4 is top-most custom layer)
@@ -30,12 +40,7 @@
 }
 
 \begin{document}
-    \newsavebox{\headerIncludeBox}
-    \begin{lrbox}{\headerIncludeBox}
-\begin{lstlisting}
-#include <iostream>
-\end{lstlisting}
-    \end{lrbox}
+    \input{example_cpp}
 
     \begin{tikzpicture}
         % Node at the center/front (on main layer)
@@ -77,7 +82,14 @@
                 \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
                 \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
                 \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
-                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+
+                \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
+                \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
+                \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
+                \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
+                \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
+
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)] {};
             \end{scope}
 
             % B coordinates defined by fitting C
@@ -96,7 +108,7 @@
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
-        % For file: example.cpp
+        % For file: example2.cpp
         \begin{scope}[on layer=level1]
             \begin{scope}[on layer=level2]
                 \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBox}};
@@ -104,7 +116,14 @@
                 \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
                 \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
                 \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
-                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+
+                \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
+                \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
+                \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
+                \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
+                \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
+                
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)] {};
             \end{scope}
 
             % B coordinates defined by fitting C
