@@ -4,6 +4,14 @@
 
 ### Entries
 
+#### 13:05 - TikZ Styles Modularization & Separation
+* **Separate Style Sheet**: Extracted styling options into a new standalone file `cpp_styles.tex` to maintain drawings clean and modular.
+* **Function Block Style**: Defined `style_functionBlock` with independent padding control (`inner xsep=15pt` for horizontal and `inner ysep=8pt` for vertical space) to achieve clean margins around code lines.
+* **Document Icon Styles**: Defined `style_fileBox`, `style_fileShape`, `style_fileCorner`, and `style_fileLabel` styles. Refactored all three file outline drawings (`main.cpp`, `example.cpp`, and `example2.cpp`) to inherit these centralized style sheets.
+
+#### 12:40 - Layering Adjustment (main function to level 3)
+Moved the main function code block nodes (`mainDecl` through `closeBrace`) from layer `level2` to layer `level3` in both `example.cpp` and `example2.cpp`. This adjusts the drawing depth of the C++ main function content nodes to sit on a higher layer.
+
 #### 12:28 - Continuous Line Numbering in Files
 * **Sequential Numbering**: Configured global listings settings to enable line numbers on the left (`numbers=left`, `numberstyle=\tiny\color{gray}`, `numbersep=5pt`, `firstnumber=last`).
 * **Include Box Division**: Split the single `#include` savebox into five separate saveboxes (`\headerIncludeBoxOne` to `\headerIncludeBoxFive`). Set `firstnumber=1` on the first one to start the sequence at 1. Since subsequent boxes default to `firstnumber=last`, they automatically continue the numbering sequence (1 to 20) across all split code boxes.

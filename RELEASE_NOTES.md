@@ -1,5 +1,15 @@
 # Release Notes
 
+## Release v0.9.0 (2026-05-29)
+
+### Highlights
+- **Centralized Style Sheet**: Created a dedicated `cpp_styles.tex` file to define and maintain all TikZ style configurations separately from the main drawing code.
+- **Independent Padding Control**: Reconfigured the function block using `style_functionBlock` with independent horizontal (`inner xsep=15pt`) and vertical (`inner ysep=8pt`) separation to improve text margins.
+- **Modular File Icon Styling**: Extracted file layout settings into reusable styles (`style_fileBox`, `style_fileShape`, `style_fileCorner`, and `style_fileLabel`) applied globally across all drawing scopes.
+- **Improved Visual Layering**: Shifted C++ main function nodes from `level2` to `level3` layer inside both `example.cpp` and `example2.cpp` file blocks, allowing finer vertical stacking depth control in the package diagram.
+
+---
+
 ## Release v0.8.3 (2026-05-29)
 
 ### Highlights

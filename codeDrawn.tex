@@ -27,6 +27,8 @@
     firstnumber=last
 }
 
+\input{cpp_styles}
+
 % Declare 5 custom layers + main (level0 is deepest, level4 is top-most custom layer)
 \pgfdeclarelayer{level0}
 \pgfdeclarelayer{level1}
@@ -62,18 +64,16 @@
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \begin{scope}[on layer=level1]
-            % B coordinates defined by fitting C
-            \node [fit=(C), inner sep=25pt] (B) {};
+            \node [fit=(C), style_fileBox] (B) {};
             % Draw the file/document shape
-            \draw[draw=orange, fill=orange!30] 
+            \draw[style_fileShape] 
                 (B.south west) -- (B.north west) -- ([xshift=-0.4cm]B.north east) 
                 -- ([yshift=-0.4cm]B.north east) -- (B.south east) -- cycle;
             % Draw the folded corner (dog-ear)
-            \draw[draw=orange, fill=orange!10] 
+            \draw[style_fileCorner] 
                 ([xshift=-0.4cm]B.north east) |- ([yshift=-0.4cm]B.north east) -- cycle;
             % File label
-            \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
-                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B.north west) {main.cpp};
+            \node[style_fileLabel] at (B.north west) {main.cpp};
         \end{scope}
         %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -87,27 +87,35 @@
                 \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBoxFour}};
                 \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBoxFive}};
 
-                \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
-                \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
-                \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
-                \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
-                \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
+                    
+                    \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
+                    \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
+                    \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
 
-                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)] {};
+
+                    \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
+                \end{scope}
+
+                \node (functionContent) [style_functionBlock, fit=(mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)]{};
+            \end{scope}
+
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (functionContent)] {};
             \end{scope}
 
             % B coordinates defined by fitting C
-            \node [fit=(exampleFileContent), inner sep=25pt] (B2) {};
+            \node [fit=(exampleFileContent), style_fileBox] (B2) {};
             % Draw the file/document shape
-            \draw[draw=orange, fill=orange!30] 
+            \draw[style_fileShape] 
                 (B2.south west) -- (B2.north west) -- ([xshift=-0.4cm]B2.north east) 
                 -- ([yshift=-0.4cm]B2.north east) -- (B2.south east) -- cycle;
             % Draw the folded corner (dog-ear)
-            \draw[draw=orange, fill=orange!10] 
+            \draw[style_fileCorner] 
                 ([xshift=-0.4cm]B2.north east) |- ([yshift=-0.4cm]B2.north east) -- cycle;
             % File label
-            \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
-                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B2.north west) {example.cpp};
+            \node[style_fileLabel] at (B2.north west) {example.cpp};
         \end{scope}
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -121,27 +129,32 @@
                 \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBoxFour}};
                 \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBoxFive}};
 
-                \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
-                \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
-                \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
-                \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
-                \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
-                
-                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)] {};
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
+                    \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
+                    \node (coutExplain) [anchor=north west, at={(coutHello.south west)}, yshift=-5pt] {\usebox{\coutExplainBox}};
+                    \node (returnStmt) [anchor=north west, at={(coutExplain.south west)}, yshift=-5pt] {\usebox{\returnBox}};
+                    \node (closeBrace) [anchor=north west, at={(returnStmt.south west)}, yshift=-5pt] {\usebox{\closeBraceBox}};
+                \end{scope}
+
+                \node (functionContent) [style_functionBlock, fit=(mainDecl) (coutHello) (coutExplain) (returnStmt) (closeBrace)]{};
+            \end{scope}
+
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5) (functionContent)] {};
             \end{scope}
 
             % B coordinates defined by fitting C
-            \node [fit=(exampleFileContent), inner sep=25pt] (B3) {};
+            \node [fit=(exampleFileContent), style_fileBox] (B3) {};
             % Draw the file/document shape
-            \draw[draw=orange, fill=orange!30] 
+            \draw[style_fileShape] 
                 (B3.south west) -- (B3.north west) -- ([xshift=-0.4cm]B3.north east) 
                 -- ([yshift=-0.4cm]B3.north east) -- (B3.south east) -- cycle;
             % Draw the folded corner (dog-ear)
-            \draw[draw=orange, fill=orange!10] 
+            \draw[style_fileCorner] 
                 ([xshift=-0.4cm]B3.north east) |- ([yshift=-0.4cm]B3.north east) -- cycle;
             % File label
-            \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
-                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B3.north west) {example2.cpp};
+            \node[style_fileLabel] at (B3.north west) {example2.cpp};
         \end{scope}
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
 

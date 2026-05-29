@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-05-29
+### Added
+- Created `cpp_styles.tex` to define central, reusable TikZ styles for function blocks and document shapes.
+- Introduced `style_functionBlock` for custom rounded rectangle styles with independent horizontal (`inner xsep`) and vertical (`inner ysep`) padding.
+- Introduced `style_fileBox`, `style_fileShape`, `style_fileCorner`, and `style_fileLabel` to modularize file/document icons.
+
+### Changed
+- Moved C++ main function code block nodes (`mainDecl` through `closeBrace`) from layer `level2` to layer `level3` in both `example.cpp` and `example2.cpp` for improved visual layering control.
+- Refactored `codeDrawn.tex` to import `cpp_styles.tex` and apply the modular style definitions across `main.cpp`, `example.cpp`, and `example2.cpp`, eliminating duplicated drawing configurations.
+
 ## [0.8.3] - 2026-05-29
 ### Added
 - Enabled line numbering in code listings globally (`numbers=left`) with continuous sequence line numbers within each file (`firstnumber=last`).
