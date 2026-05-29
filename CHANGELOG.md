@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.3] - 2026-05-29
+### Changed
+- Moved C++ function files for `add` (`add_cpp.tex`, `add_cpp_tex.tex`, and `add_cpp_edges.tex`) into the `src/` subdirectory.
+- Moved C++ header files for `add` (`add_hpp.tex`, `add_hpp_tex.tex`, and `add_hpp_edges.tex`) into the `include/` subdirectory.
+- Updated path references in `codeDrawn.tex` to point to the new subdirectories.
+
 ## [0.12.2] - 2026-05-29
 ### Added
 - Created `example_cpp_tex.tex`, `example2_cpp_tex.tex`, and `main_cpp_tex.tex` containing the TikZ drawing structure and layout definitions for the `example.cpp`, `example2.cpp`, and `main.cpp` file containers respectively.

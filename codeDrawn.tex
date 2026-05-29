@@ -57,8 +57,8 @@
 
 \begin{document}
     \input{example_cpp}
-    \input{add_hpp}
-    \input{add_cpp}
+    \input{include/add_hpp}
+    \input{src/add_cpp}
 
     \begin{tikzpicture}
         %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -72,8 +72,8 @@
 
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
-            \input{add_cpp_tex}
-            \input{add_hpp_tex}
+            \input{src/add_cpp_tex}
+            \input{include/add_hpp_tex}
 
             % 9. Main folder/package body fitting everything
             \node [style_folderBody, fit=(includeFolder) (srcFolder) (B) (B2) (B3)] (A) {};
@@ -90,7 +90,7 @@
         % Control flow arrows for example2.cpp
         \input{example2_cpp_edges}
         % Control/file flow arrows for add.hpp and add.cpp
-        \input{add_hpp_edges}
-        \input{add_cpp_edges}
+        \input{include/add_hpp_edges}
+        \input{src/add_cpp_edges}
     \end{tikzpicture}
 \end{document}

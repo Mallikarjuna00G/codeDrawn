@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release v0.12.3 (2026-05-29)
+
+### Highlights
+- **Subdirectory Restructuring**: Reorganized the repository layout by moving `add_cpp` files to the `src/` directory and `add_hpp` files to the `include/` directory. Path references in `codeDrawn.tex` have been updated accordingly.
+
+---
+
 ## Release v0.12.2 (2026-05-29)
 
 ### Highlights

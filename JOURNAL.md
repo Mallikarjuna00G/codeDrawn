@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 17:05 - Release v0.12.3: Subdirectory Restructuring
+* **Subdirectory Restructuring**: Organized C++ package files into standard directory structure by moving `add_cpp` files to the `src/` directory and `add_hpp` files to the `include/` directory. Path references in `codeDrawn.tex` were updated to keep compilation working seamlessly.
+
 #### 16:15 - Release v0.12.2: C++ Files Layout and Flow Separation
 * **C++ Files Modular Segregation**: Extracted drawing layout and control flow edges for `example.cpp`, `example2.cpp`, and `main.cpp` into dedicated sub-files (`example_cpp_tex.tex`, `example_cpp_edges.tex`, `example2_cpp_tex.tex`, `example2_cpp_edges.tex`, `main_cpp_tex.tex`, and `main_cpp_edges.tex` respectively), finalizing the modularization of the package diagram files.
 
