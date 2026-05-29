@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.2] - 2026-05-29
+### Added
+- Created `example_cpp_tex.tex`, `example2_cpp_tex.tex`, and `main_cpp_tex.tex` containing the TikZ drawing structure and layout definitions for the `example.cpp`, `example2.cpp`, and `main.cpp` file containers respectively.
+- Created `example_cpp_edges.tex`, `example2_cpp_edges.tex`, and `main_cpp_edges.tex` containing the control and file flow arrows for the respective files.
+
+### Changed
+- Refactored `codeDrawn.tex` by extracting the inline TikZ drawing code and flow arrows for `example.cpp`, `example2.cpp`, and `main.cpp` into separate modular sub-files.
+
 ## [0.12.1] - 2026-05-29
 ### Added
 - Created `add_cpp_tex.tex` containing the TikZ drawing structure and layout definitions for the `src` folder and `add.cpp` file container.

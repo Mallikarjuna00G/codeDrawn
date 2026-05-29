@@ -1,0 +1,11 @@
+% Control flow arrows for example2.cpp
+\draw[inFileFlowArrow] (ex2_headerInclude1Block.south) -- (ex2_headerInclude2Block.north);
+\draw[inFileFlowArrow] (ex2_headerInclude2Block.south) -- (ex2_headerInclude3Block.north);
+\draw[inFileFlowArrow] (ex2_headerInclude3Block.south) -- (ex2_headerInclude4Block.north);
+\draw[inFileFlowArrow] (ex2_headerInclude4Block.south) -- (ex2_headerInclude5Block.north);
+\draw[inFileFlowArrow] (ex2_headerInclude5Block.south) -- (ex2_functionContent.north);
+
+\draw[style_arrow] (ex2_mainDecl.south) -- (ex2_coutHelloBlock.north);
+\draw[style_arrow] (ex2_coutHelloBlock.south) -- (ex2_coutExplainBlock.north);
+\draw[style_arrow] (ex2_coutExplainBlock.south) -- (ex2_returnStmtBlock.north);
+\draw[style_arrow] (ex2_returnStmtBlock.south) -- (ex2_closeBrace.north);

@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 16:15 - Release v0.12.2: C++ Files Layout and Flow Separation
+* **C++ Files Modular Segregation**: Extracted drawing layout and control flow edges for `example.cpp`, `example2.cpp`, and `main.cpp` into dedicated sub-files (`example_cpp_tex.tex`, `example_cpp_edges.tex`, `example2_cpp_tex.tex`, `example2_cpp_edges.tex`, `main_cpp_tex.tex`, and `main_cpp_edges.tex` respectively), finalizing the modularization of the package diagram files.
+
 #### 16:05 - Release v0.12.1: Modular Drawing Extraction and Layer Separation
 * **Modular Drawing Extraction**: Extracted the folder/file structural drawings into `add_cpp_tex.tex` and `add_hpp_tex.tex`, and separated the flow connections/edges into `add_cpp_edges.tex` and `add_hpp_edges.tex` to make the main diagram file more readable, maintainable, and to resolve layering issues.
 

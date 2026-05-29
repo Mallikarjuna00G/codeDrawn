@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release v0.12.2 (2026-05-29)
+
+### Highlights
+- **C++ Files Modular Segregation**: Extracted drawing layout and control flow edges for `example.cpp`, `example2.cpp`, and `main.cpp` into dedicated sub-files (`_tex.tex` and `_edges.tex` respectively) to finalize modularization of the codeDrawn package files.
+
+---
+
 ## Release v0.12.1 (2026-05-29)
 
 ### Highlights
