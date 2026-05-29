@@ -1,9 +1,11 @@
+\coordinate (example2_cpp_top) at ([xshift=24.0cm]example_cpp_top);
+
 % For file: example2.cpp
 \begin{scope}[on layer=level1]
     \begin{scope}[on layer=level2]
         \begin{scope}[on layer=level3]
             \begin{scope}[on layer=level4]
-                \node (ex2_headerInclude1) [anchor=north, at={([xshift=12.0cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBoxOne}};
+                \node (ex2_headerInclude1) [anchor=north, at={(example2_cpp_top)}] {\usebox{\headerIncludeBoxOne}};
             \end{scope}
             \node (ex2_headerInclude1Block) [style_includeBox, fit=(ex2_headerInclude1)] {};
             \draw[style_includeShape] 
@@ -96,14 +98,14 @@
     \end{scope}
 
     % B coordinates defined by fitting contents directly
-    \node [fit=(ex2_headerInclude1Block) (ex2_functionContent.north west) (ex2_functionContent.south east), style_fileBox] (B3) {};
+    \node [fit=(ex2_headerInclude1Block) (ex2_functionContent.north west) (ex2_functionContent.south east), style_fileBox] (example2_cpp) {};
     % Draw the file/document shape
     \draw[style_fileShape] 
-        (B3.south west) -- (B3.north west) -- ([xshift=-0.4cm]B3.north east) 
-        -- ([yshift=-0.4cm]B3.north east) -- (B3.south east) -- cycle;
-    % Draw the folded corner (dog-ear)
+        (example2_cpp.south west) -- (example2_cpp.north west) -- ([xshift=-0.4cm]example2_cpp.north east) 
+        -- ([yshift=-0.4cm]example2_cpp.north east) -- (example2_cpp.south east) -- cycle;
+    % Draw the file corner (dog-ear)
     \draw[style_fileCorner] 
-        ([xshift=-0.4cm]B3.north east) |- ([yshift=-0.4cm]B3.north east) -- cycle;
+        ([xshift=-0.4cm]example2_cpp.north east) |- ([yshift=-0.4cm]example2_cpp.north east) -- cycle;
     % File label
-    \node[style_fileLabel] at (B3.north west) {example2.cpp};
+    \node[style_fileLabel] at (example2_cpp.north west) {example2.cpp};
 \end{scope}

@@ -61,24 +61,39 @@
     \input{src/add_cpp}
 
     \begin{tikzpicture}
-        %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % 1. Define top coordinates inside tikzpicture
+        \coordinate (codeDrawn_folder_top) at (0, 0cm);
+        
+        % 2. Draw includes folder & add.hpp
+        \coordinate (include_folder_top) at ([yshift=-4.0cm]codeDrawn_folder_top);
+        \input{include/add_hpp_tex}
+        \input{include/include_folder}
+
+        % 3. Draw src folder & add.cpp
+        \coordinate (src_folder_top) at ([yshift=-1.0cm]include_folder.south);
+        \input{src/add_cpp_tex}
+        \input{src/src_folder}
+
+        % 4. main.cpp
         \input{main_cpp_tex}
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % 5. example.cpp
         \input{example_cpp_tex}
 
-        %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % 6. example2.cpp
         \input{example2_cpp_tex}
 
-        % Level 0 background (contains B - bottom-most)
+        % 7. Draw codeDrawn main folder on level0 background (fits everything)
         \begin{scope}[on layer=level0]
-            \input{src/add_cpp_tex}
-            \input{include/add_hpp_tex}
-
-            % 9. Main folder/package body fitting everything
-            \node [style_folderBody, fit=(includeFolder) (srcFolder) (B) (B2) (B3)] (A) {};
-            % Folder/package tab at the top-left
-            \node [style_folderTab] at (A.north west) {codeDrawn};
+            \node [style_folderBody, 
+                fit=
+                    (include_folder)
+                    (src_folder)
+                    (main_cpp)
+                    (example_cpp)
+                    (example2_cpp)
+                    ] (codeDrawn_folder) {};
+            \node [style_folderTab] at (codeDrawn_folder.north west) {codeDrawn};
         \end{scope}
 
         % Control flow arrows for main.cpp

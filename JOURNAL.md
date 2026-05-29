@@ -4,6 +4,13 @@
 
 ### Entries
 
+#### 20:30 - Release v0.13.0: TikZ Alignment, Positioning, and Syntax Fixes
+* **Valid LaTeX Savebox Names**: Renamed C++ saveboxes in `src/add_cpp.tex` and their references from `\add_cppInclude`, `\add_cppFuncDef`, etc. to camelCase (`\addCppInclude`, `\addCppFuncDef`, etc.) because LaTeX command/macro names cannot contain underscores by default.
+* **Separation of Fit and At keys**: Fixed layout displacement where folder and file nodes used both `fit` and `at (coordinate)`. Combining them forced the center of the bounding boxes to the top-anchored coordinate, shifting the outlines away from the contents (leaving empty space at the top and cutting off contents at the bottom). Resolved this by positioning the innermost contents at the coordinate and letting container nodes `fit` naturally.
+* **Compilation Order & Coordinates**: Reordered inputs in `codeDrawn.tex` and defined top coordinates (`include_folder_top`, `src_folder_top`) in a strict top-down sequence to resolve circular coordinate/node dependencies. Moved the main background `codeDrawn_folder` fitting node to the end of the drawing to ensure all referenced shapes exist.
+* **Unified Naming Conventions**: Standardized all package files to use snake_case for node names (e.g. `add_hpp_file` and `add_cpp_file`), updating all edge drawings in `src/add_cpp_edges.tex` to match.
+* **Relative Content Anchoring**: Updated `example_cpp_tex.tex` and `example2_cpp_tex.tex` to position their first statements relative to `example_cpp_top` and `example2_cpp_top` coordinates respectively, removing manual file offsets and keeping content centered in the file shape.
+
 #### 17:05 - Release v0.12.3: Subdirectory Restructuring
 * **Subdirectory Restructuring**: Organized C++ package files into standard directory structure by moving `add_cpp` files to the `src/` directory and `add_hpp` files to the `include/` directory. Path references in `codeDrawn.tex` were updated to keep compilation working seamlessly.
 

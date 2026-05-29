@@ -1,62 +1,58 @@
+\coordinate (add_hpp_top) at ([yshift=-0.05cm]include_folder_top);
+
 % 1. Position and draw content of add.hpp
 \begin{scope}[on layer=level3]
     \begin{scope}[on layer=level4]
-        \node (addHpp_line1) [anchor=north, at={([yshift=-2.2cm]srcFolder.south)}] {\usebox{\addHppHeaderGuardOne}};
+        \node (add_hpp_line1) [anchor=north, at={(add_hpp_top)}] {\usebox{\addHppHeaderGuardOne}};
     \end{scope}
-    \node (addHpp_line1Block) [style_includeBox, fit=(addHpp_line1)] {};
+    \node (add_hpp_line1Block) [style_includeBox, fit=(add_hpp_line1)] {};
     \draw[style_includeShape] 
-        (addHpp_line1Block.south west) -- (addHpp_line1Block.north west) -- ([xshift=-0.25cm]addHpp_line1Block.north east) 
-        -- ([yshift=-0.25cm]addHpp_line1Block.north east) -- (addHpp_line1Block.south east) -- cycle;
+        (add_hpp_line1Block.south west) -- (add_hpp_line1Block.north west) -- ([xshift=-0.25cm]add_hpp_line1Block.north east) 
+        -- ([yshift=-0.25cm]add_hpp_line1Block.north east) -- (add_hpp_line1Block.south east) -- cycle;
     \draw[style_includeCorner] 
-        ([xshift=-0.25cm]addHpp_line1Block.north east) |- ([yshift=-0.25cm]addHpp_line1Block.north east) -- cycle;
+        ([xshift=-0.25cm]add_hpp_line1Block.north east) |- ([yshift=-0.25cm]add_hpp_line1Block.north east) -- cycle;
 \end{scope}
 
 \begin{scope}[on layer=level3]
     \begin{scope}[on layer=level4]
-        \node (addHpp_line2) [anchor=north, at={([yshift=-45pt]addHpp_line1.south)}] {\usebox{\addHppHeaderGuardTwo}};
+        \node (add_hpp_line2) [anchor=north, at={([yshift=-45pt]add_hpp_line1Block.south)}] {\usebox{\addHppHeaderGuardTwo}};
     \end{scope}
-    \node (addHpp_line2Block) [style_includeBox, fit=(addHpp_line2)] {};
+    \node (add_hpp_line2Block) [style_includeBox, fit=(add_hpp_line2)] {};
     \draw[style_includeShape] 
-        (addHpp_line2Block.south west) -- (addHpp_line2Block.north west) -- ([xshift=-0.25cm]addHpp_line2Block.north east) 
-        -- ([yshift=-0.25cm]addHpp_line2Block.north east) -- (addHpp_line2Block.south east) -- cycle;
+        (add_hpp_line2Block.south west) -- (add_hpp_line2Block.north west) -- ([xshift=-0.25cm]add_hpp_line2Block.north east) 
+        -- ([yshift=-0.25cm]add_hpp_line2Block.north east) -- (add_hpp_line2Block.south east) -- cycle;
     \draw[style_includeCorner] 
-        ([xshift=-0.25cm]addHpp_line2Block.north east) |- ([yshift=-0.25cm]addHpp_line2Block.north east) -- cycle;
+        ([xshift=-0.25cm]add_hpp_line2Block.north east) |- ([yshift=-0.25cm]add_hpp_line2Block.north east) -- cycle;
 \end{scope}
 
 \begin{scope}[on layer=level3]
     \begin{scope}[on layer=level4]
-        \node (addHpp_line3) [anchor=north, at={([yshift=-45pt]addHpp_line2Block.south)}] {\usebox{\addHppFuncDecl}};
+        \node (add_hpp_line3) [anchor=north, at={([yshift=-45pt]add_hpp_line2Block.south)}] {\usebox{\addHppFuncDecl}};
     \end{scope}
-    \node (addHpp_funcBlock) [style_functionBlock, fit=(addHpp_line3)] {};
+    \node (add_hpp_funcBlock) [style_functionBlock, fit=(add_hpp_line3)] {};
 \end{scope}
 
 \begin{scope}[on layer=level3]
     \begin{scope}[on layer=level4]
-        \node (addHpp_line4) [anchor=north, at={([yshift=-45pt]addHpp_funcBlock.south)}] {\usebox{\addHppHeaderGuardThree}};
+        \node (add_hpp_line4) [anchor=north, at={([yshift=-45pt]add_hpp_funcBlock.south)}] {\usebox{\addHppHeaderGuardThree}};
     \end{scope}
-    \node (addHpp_line4Block) [style_includeBox, fit=(addHpp_line4)] {};
+    \node (add_hpp_line4Block) [style_includeBox, fit=(add_hpp_line4)] {};
     \draw[style_includeShape] 
-        (addHpp_line4Block.south west) -- (addHpp_line4Block.north west) -- ([xshift=-0.25cm]addHpp_line4Block.north east) 
-        -- ([yshift=-0.25cm]addHpp_line4Block.north east) -- (addHpp_line4Block.south east) -- cycle;
+        (add_hpp_line4Block.south west) -- (add_hpp_line4Block.north west) -- ([xshift=-0.25cm]add_hpp_line4Block.north east) 
+        -- ([yshift=-0.25cm]add_hpp_line4Block.north east) -- (add_hpp_line4Block.south east) -- cycle;
     \draw[style_includeCorner] 
-        ([xshift=-0.25cm]addHpp_line4Block.north east) |- ([yshift=-0.25cm]addHpp_line4Block.north east) -- cycle;
+        ([xshift=-0.25cm]add_hpp_line4Block.north east) |- ([yshift=-0.25cm]add_hpp_line4Block.north east) -- cycle;
 \end{scope}
 
-% 2. Define addHppFile fitting add.hpp content
-\node [fit=(addHpp_line1Block) (addHpp_line2Block) (addHpp_funcBlock) (addHpp_line4Block), style_fileBox] (addHppFile) {};
+% 2. Define add_hpp_file fitting add.hpp content
+\node [fit=(add_hpp_line1Block) (add_hpp_line2Block) (add_hpp_funcBlock) (add_hpp_line4Block), style_fileBox] (add_hpp_file) {};
 
 % 3. Draw add.hpp file container (level2)
 \begin{scope}[on layer=level2]
     \draw[style_fileShape] 
-        (addHppFile.south west) -- (addHppFile.north west) -- ([xshift=-0.4cm]addHppFile.north east) 
-        -- ([yshift=-0.4cm]addHppFile.north east) -- (addHppFile.south east) -- cycle;
+        (add_hpp_file.south west) -- (add_hpp_file.north west) -- ([xshift=-0.4cm]add_hpp_file.north east) 
+        -- ([yshift=-0.4cm]add_hpp_file.north east) -- (add_hpp_file.south east) -- cycle;
     \draw[style_fileCorner] 
-        ([xshift=-0.4cm]addHppFile.north east) |- ([yshift=-0.4cm]addHppFile.north east) -- cycle;
-    \node[style_fileLabel] at (addHppFile.north west) {add.hpp};
-\end{scope}
-
-% 4. Draw includes folder fitting addHppFile (level1)
-\begin{scope}[on layer=level1]
-    \node [style_folderBody, fit=(addHppFile)] (includeFolder) {};
-    \node [style_folderTab] at (includeFolder.north west) {includes};
+        ([xshift=-0.4cm]add_hpp_file.north east) |- ([yshift=-0.4cm]add_hpp_file.north east) -- cycle;
+    \node[style_fileLabel] at (add_hpp_file.north west) {add.hpp};
 \end{scope}

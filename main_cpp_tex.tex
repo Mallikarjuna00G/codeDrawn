@@ -1,7 +1,9 @@
-% For file: main.cpp (content)
-% Node at the center/front (on main layer)
-\node [draw=green, fill=yellow, minimum size=1cm] (E) {E};
+\coordinate (main_cpp_top) at ([yshift=-2.0cm]src_folder.south);
 
+% For file: main.cpp (content)
+\begin{scope}[on layer=level4]
+    \node [draw=green, fill=yellow, minimum size=1cm] at (main_cpp_top) (E) {E};
+\end{scope}
 % Level 3 background (contains E)
 \begin{scope}[on layer=level3]
     \node [draw=blue, fill=cyan, fit=(E)] (D) {D};
@@ -13,14 +15,14 @@
 \end{scope}
 
 \begin{scope}[on layer=level1]
-    \node [fit=(C), style_fileBox] (B) {};
+    \node [fit=(C), style_fileBox] (main_cpp) {};
     % Draw the file/document shape
     \draw[style_fileShape] 
-        (B.south west) -- (B.north west) -- ([xshift=-0.4cm]B.north east) 
-        -- ([yshift=-0.4cm]B.north east) -- (B.south east) -- cycle;
-    % Draw the folded corner (dog-ear)
+        (main_cpp.south west) -- (main_cpp.north west) -- ([xshift=-0.4cm]main_cpp.north east) 
+        -- ([yshift=-0.4cm]main_cpp.north east) -- (main_cpp.south east) -- cycle;
+    % Draw the file corner (dog-ear)
     \draw[style_fileCorner] 
-        ([xshift=-0.4cm]B.north east) |- ([yshift=-0.4cm]B.north east) -- cycle;
+        ([xshift=-0.4cm]main_cpp.north east) |- ([yshift=-0.4cm]main_cpp.north east) -- cycle;
     % File label
-    \node[style_fileLabel] at (B.north west) {main.cpp};
+    \node[style_fileLabel] at (main_cpp.north west) {main.cpp};
 \end{scope}

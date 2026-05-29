@@ -1,5 +1,16 @@
 # Release Notes
 
+## Release v0.13.0 (2026-05-29)
+
+### Highlights
+- **LaTeX Savebox Naming Syntax Fix**: Corrected savebox naming in `src/add_cpp.tex` to use camelCase (`\addCppInclude`, etc.) instead of snake_case with underscores, making them valid control sequences and resolving compiler errors.
+- **Separated Fit & At Constraints**: Resolved a critical layout issue where folder boundaries and file containers were shifted away from their inner contents. Removed the conflicting `at` coordinates on `fit` nodes, allowing containers to wrap contents symmetrically.
+- **Strict Compilation Execution Flow**: Rearranged the drawing structure in `codeDrawn.tex` to process coordinates and child nodes in a logical dependency-first order. Moved the outer `codeDrawn_folder` to the end of the drawing sequence so all its elements exist in memory.
+- **Standardized Node Naming Conventions**: Harmonized shape naming and relative positioning references across all sub-files using a consistent snake_case schema (e.g. `add_hpp_file` instead of `addHppFile`, and `add_cpp_` edge markers).
+- **Self-Centering File Layouts**: Restored proper horizontal centering inside `main.cpp`, `example.cpp`, and `example2.cpp` by placing their innermost elements directly on the coordinate stack, rather than applying coordinate overrides on the outer file box outlines.
+
+---
+
 ## Release v0.12.3 (2026-05-29)
 
 ### Highlights

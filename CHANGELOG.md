@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.13.0] - 2026-05-29
+### Added
+- Defined `include_folder_top` and `src_folder_top` directly in `codeDrawn.tex` to simplify path structures and decouple coordinate definitions from sub-file inputs.
+
+### Fixed
+- Fixed LaTeX savebox naming syntax in `src/add_cpp.tex` and `src/add_cpp_tex.tex` by switching from snake_case (`\add_cppInclude`, `\add_cppFuncDef`, etc.) to camelCase (`\addCppInclude`, `\addCppFuncDef`, etc.), resolving syntax and compilation errors.
+- Fixed TikZ layout displacement in `includes`, `src`, and main `codeDrawn` folders by removing `at` positioning overrides from the `fit` nodes, allowing container outlines to align perfectly with their contents.
+- Fixed shape offset alignment in `main.cpp`, `example.cpp`, and `example2.cpp` by positioning their innermost contents directly at their top coordinates, and letting the file boxes center themselves using pure `fit` constraints.
+- Resolved TikZ circular dependency issues by rearranging input and coordinate execution order inside `codeDrawn.tex`, placing the outermost `codeDrawn_folder` at the very end of the file/folder node definition.
+- Fixed mismatched node names and snake_case references across all packages and sub-files (e.g. `add_hpp_file` instead of `addHppFile`, and `addCpp_` edge shapes in `src/add_cpp_edges.tex` to `add_cpp_` shapes).
+
 ## [0.12.3] - 2026-05-29
 ### Changed
 - Moved C++ function files for `add` (`add_cpp.tex`, `add_cpp_tex.tex`, and `add_cpp_edges.tex`) into the `src/` subdirectory.
