@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release v0.8.1 (2026-05-29)
+
+### Highlights
+- **Grouped Scope Nesting**: Nested the inner `level2` contents scope inside the outer `level1` file scope for both `example.cpp` and `example2.cpp` to keep file components logically grouped.
+
+---
+
 ## Release v0.8.0 (2026-05-29)
 
 ### Highlights

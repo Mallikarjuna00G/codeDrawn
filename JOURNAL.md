@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 11:20 - nested scopes for file blocks
+Reorganized the `codeDrawn.tex` TikZ tree structure. Nested the inner `level2` scope (which draws file code/contents) directly inside the outer `level1` scope (which defines the file boundary and outline shape). This cleanly scopes each file's drawing logic together as a single block in the LaTeX source.
+
 #### 10:40 - Relative Positioning & Horizontal Scaling
 Resolved a layout overlapping issue where nested contents for `example.cpp` were appearing too low and overlapping with `main.cpp`.
 * **Root Cause**: The layout had a circular dependency where `headerInclude1` was positioned relative to `exampleFileContent`'s top-left, but `exampleFileContent` was a `fit` node that determined its position and size based on `headerInclude1`. This caused rendering displacement.

@@ -70,16 +70,16 @@
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
         % For file: example.cpp
-        \begin{scope}[on layer=level2]
-            \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B.north east)}] {\usebox{\headerIncludeBox}};
-            \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
-            \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
-            \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
-            \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
-            \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
-        \end{scope}
-
         \begin{scope}[on layer=level1]
+            \begin{scope}[on layer=level2]
+                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B.north east)}] {\usebox{\headerIncludeBox}};
+                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
+                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
+                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
+                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+            \end{scope}
+
             % B coordinates defined by fitting C
             \node [fit=(exampleFileContent), inner sep=25pt] (B2) {};
             % Draw the file/document shape
@@ -97,16 +97,16 @@
 
         %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
         % For file: example.cpp
-        \begin{scope}[on layer=level2]
-            \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBox}};
-            \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
-            \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
-            \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
-            \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
-            \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
-        \end{scope}
-
         \begin{scope}[on layer=level1]
+            \begin{scope}[on layer=level2]
+                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBox}};
+                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
+                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
+                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
+                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+                \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+            \end{scope}
+
             % B coordinates defined by fitting C
             \node [fit=(exampleFileContent), inner sep=25pt] (B3) {};
             % Draw the file/document shape
@@ -120,7 +120,7 @@
             \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
                   xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B3.north west) {example2.cpp};
         \end{scope}
-        %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
