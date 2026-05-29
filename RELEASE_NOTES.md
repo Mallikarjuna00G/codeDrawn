@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release v0.12.1 (2026-05-29)
+
+### Highlights
+- **Modular Drawing Extraction**: Extracted the folder/file structural drawings into `add_cpp_tex.tex` and `add_hpp_tex.tex`, and separated the flow connections/edges into `add_cpp_edges.tex` and `add_hpp_edges.tex` to make the main diagram file more readable, maintainable, and to resolve layering issues.
+
+---
+
 ## Release v0.12.0 (2026-05-29)
 
 ### Highlights

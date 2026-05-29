@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.1] - 2026-05-29
+### Added
+- Created `add_cpp_tex.tex` containing the TikZ drawing structure and layout definitions for the `src` folder and `add.cpp` file container.
+- Created `add_hpp_tex.tex` containing the TikZ drawing structure and layout definitions for the `includes` folder and `add.hpp` file container.
+- Created `add_cpp_edges.tex` containing the control and file flow arrows for `add.cpp`.
+- Created `add_hpp_edges.tex` containing the control and file flow arrows for `add.hpp`.
+
+### Changed
+- Refactored `codeDrawn.tex` by extracting the TikZ drawing code and flow arrows for `add.cpp` and `add.hpp` into separate modular files (`add_cpp_tex.tex`, `add_hpp_tex.tex`, `add_cpp_edges.tex`, and `add_hpp_edges.tex`) to improve code organization and layering.
+
 ## [0.12.0] - 2026-05-29
 ### Added
 - Created `add_hpp.tex` containing C++ header guards (`#ifndef`, `#define`, `#endif`) and function declaration for the sum of two integers (`add`).

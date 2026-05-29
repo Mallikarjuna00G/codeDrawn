@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 16:05 - Release v0.12.1: Modular Drawing Extraction and Layer Separation
+* **Modular Drawing Extraction**: Extracted the folder/file structural drawings into `add_cpp_tex.tex` and `add_hpp_tex.tex`, and separated the flow connections/edges into `add_cpp_edges.tex` and `add_hpp_edges.tex` to make the main diagram file more readable, maintainable, and to resolve layering issues.
+
 #### 15:26 - Release v0.12.0: C++ Add Function Diagramming and Formatting
 * **C++ Add Function Files**: Created `add_hpp.tex` (declaring `int add(int a, int b);` with header guards) and `add_cpp.tex` (defining the function definition returning `a + b` with header inclusion).
 * **Inner Content Formatting**: Redesigned files inside the drawing to style preprocessor macros/inclusions inside `style_includeBox` shapes (document icons), wrap functions inside `style_functionBlock` boxes, and style return statements as capsules (`style_returnBlock`).
