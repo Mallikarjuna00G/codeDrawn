@@ -4,7 +4,15 @@
 
 ### Entries
 
-#### 13:25 - Layered Statement Shapes (cout, return, includes)
+#### 13:45 - Release v0.10.1: Centered Flowchart Layout, Overlap & Sizing Fixes
+* **Centered Function Block**: Centered the main declaration, cout parallelograms, return capsule, and closing brace horizontally inside the function content box using vertical center (`north`/`south`) anchors.
+* **Vertical Include Spacing**: Resolved the staircase stacking of `#include` blocks by vertically aligning their centers and positioning each subsequent block relative to the previous include block's `south` anchor with `yshift=-26pt`, ensuring consistent vertical margins.
+* **Container Bounding Box Containment**: Fixed shape outlines (like the wide preprocessor output parallelogram) extending outside the function block boundaries by defining helper coordinates with a `90pt` horizontal offset (`ex_coutExplainLeft` and `ex_coutExplainRight`) and fitting `ex_functionContent` to them.
+* **Eliminated File Overlap**: Shifted the horizontal relative position of file containers by `12.0cm` relative offsets to accommodate the wide content blocks and completely prevent overlaps.
+* **Sized Shape Margins**: Set clean vertical spacing between statement blocks (`yshift=-22pt`).
+* **Line Number Font Size**: Increased the global code listing line numbers font size to `\footnotesize`.
+
+#### 13:25 - Release v0.10.0: Layered Statement Shapes (cout, return, includes)
 * **Expanded Layers**: Added 10 more background layers (`level5` to `level14`) to the layer stack in `codeDrawn.tex`.
 * **Output Parallelogram**: Defined and applied `style_coutBlock` (using the `trapezium` shape from `shapes.geometric`) to standard output statements on layers `level5`/`level6`.
 * **Capsule Terminator**: Defined and applied `style_returnBlock` (using the `rounded rectangle` shape from `shapes.misc`) to return statements on layers `level5`/`level6`.

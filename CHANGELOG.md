@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.1] - 2026-05-29
+### Fixed
+- Vertically aligned include headers (eliminating the "stairs" diagonal layout) and positioned each relative to the previous raw include statement's `south` anchor with a `yshift=-26pt` offset to ensure consistent vertical gaps.
+- Centered all function block statements horizontally and expanded the horizontal fit of the function blocks by defining helper coordinates with `90pt` offsets from the wide `std::cout` statement's `west`/`east` anchors, keeping the sloped parallelograms fully contained.
+- Realigned layout positions inside `example.cpp` and `example2.cpp` to introduce clean vertical margins (`yshift=-22pt`) between all statement shape blocks.
+- Shifted the file containers horizontally by `12.0cm` relative offsets and simplified file box fitting to completely eliminate overlaps between expanding files.
+- Increased listing line number text sizes to \footnotesize globally for improved readability.
+
 ## [0.10.0] - 2026-05-29
 ### Added
 - Expanded the layer stack in `codeDrawn.tex` with 10 additional custom drawing layers (`level5` through `level14`).
@@ -16,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Wrapped preprocessor include statements in a `level3`/`level4` layer hierarchy and fit them with miniature document shapes in both `example.cpp` and `example2.cpp`.
 - Wrapped `cout` output and `return` statements inside a `level5`/`level6` layer hierarchy, fitting them with their respective parallelogram and capsule shape containers.
 - Realigned layout positions inside `example.cpp` and `example2.cpp` to anchor nodes relative to the bounds of the preceding shape containers.
+- Refactored all node names in `example.cpp` and `example2.cpp` to use unique file-specific prefixes (`ex_` and `ex2_`), resolving coordinate conflicts and overlapping file containers.
+- Increased listing line number text sizes from `\tiny` to `\scriptsize` globally.
 
 ## [0.9.0] - 2026-05-29
 ### Added

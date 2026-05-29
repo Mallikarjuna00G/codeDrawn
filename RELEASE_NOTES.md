@@ -1,5 +1,17 @@
 # Release Notes
 
+## Release v0.10.1 (2026-05-29)
+
+### Highlights
+- **Center-Aligned Flowchart Layout**: Centered all function block statements (declaration, output blocks, return statement, and closing brace) horizontally to create a symmetric flowchart design.
+- **Strict Container Boundary Containment**: Reconfigured function blocks to fit the exact `north west` and `south east` corner anchors of the statement shapes (using helper coordinates with `90pt` offsets on the wide `cout` statement), ensuring no shape outlines (like the wide preprocessor parallelogram) extend outside the function container boundaries.
+- **Vertical Include Spacing**: Stacked include headers vertically (eliminating the diagonal "stairs" effect) and positioned them relative to the previous include block's `south` anchor with `yshift=-26pt` to maintain clean vertical margins.
+- **Eliminated File Container Overlaps**: Resolved container overlap by increasing relative horizontal offsets to `12.0cm` and fitting the file shape boundaries directly to the outer anchors of the contents.
+- **Increased Shape Margins**: Set clean vertical gaps (`yshift=-22pt`) between statement blocks to prevent them from touching or overlapping.
+- **Readability Font Sizing**: Boosted global code listing line numbers font size to `\footnotesize` for improved visual hierarchy.
+
+---
+
 ## Release v0.10.0 (2026-05-29)
 
 ### Highlights
