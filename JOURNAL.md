@@ -4,6 +4,12 @@
 
 ### Entries
 
+#### 14:00 - Release v0.11.0: Control Flow and File Flow Arrows
+* **Control Flow Arrows**: Placed thick, solid blue arrows with Stealth tips connecting sequential execution steps (`main` declaration -> `cout` outputs -> `return` statement -> closing brace) inside the function block of both `example.cpp` and `example2.cpp`.
+* **File-Level Execution Flow Arrows**: Added a new style `inFileFlowArrow` to connect file sections (sequential preprocessor `#include` directives down to the main function container). These are styled as dashed, purple arrows to clearly differentiate preprocessor execution/import flow from inner function control flow.
+* **Spacious Flowchart Spacing**: Standardized the vertical spacing between all adjacent blocks in `example.cpp` and `example2.cpp` to a minimum of `45pt` (with a distinct `65pt` separation between include headers and function blocks) to give the arrows breathing room and optimize visual balance.
+* **Arrows.meta TikZ Library Integration**: Imported the modern `arrows.meta` TikZ library to render crisp, customizable Stealth arrow tips.
+
 #### 13:45 - Release v0.10.1: Centered Flowchart Layout, Overlap & Sizing Fixes
 * **Centered Function Block**: Centered the main declaration, cout parallelograms, return capsule, and closing brace horizontally inside the function content box using vertical center (`north`/`south`) anchors.
 * **Vertical Include Spacing**: Resolved the staircase stacking of `#include` blocks by vertically aligning their centers and positioning each subsequent block relative to the previous include block's `south` anchor with `yshift=-26pt`, ensuring consistent vertical margins.

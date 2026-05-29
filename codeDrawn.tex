@@ -6,7 +6,7 @@
 \makeatletter
 \lst@AddToHook{PreSet}{\hyphenpenalty=50\exhyphenpenalty=50}
 \makeatother
-\usetikzlibrary{positioning, backgrounds, fit, shapes.geometric, shapes.misc}
+\usetikzlibrary{positioning, backgrounds, fit, shapes.geometric, shapes.misc, arrows.meta}
 
 % Configure listings for C++
 \lstset{
@@ -105,7 +105,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex_headerInclude2) [anchor=north, at={([yshift=-26pt]ex_headerInclude1.south)}] {\usebox{\headerIncludeBoxTwo}};
+                        \node (ex_headerInclude2) [anchor=north, at={([yshift=-45pt]ex_headerInclude1.south)}] {\usebox{\headerIncludeBoxTwo}};
                     \end{scope}
                     \node (ex_headerInclude2Block) [style_includeBox, fit=(ex_headerInclude2)] {};
                     \draw[style_includeShape] 
@@ -117,7 +117,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex_headerInclude3) [anchor=north, at={([yshift=-26pt]ex_headerInclude2.south)}] {\usebox{\headerIncludeBoxThree}};
+                        \node (ex_headerInclude3) [anchor=north, at={([yshift=-45pt]ex_headerInclude2.south)}] {\usebox{\headerIncludeBoxThree}};
                     \end{scope}
                     \node (ex_headerInclude3Block) [style_includeBox, fit=(ex_headerInclude3)] {};
                     \draw[style_includeShape] 
@@ -129,7 +129,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex_headerInclude4) [anchor=north, at={([yshift=-26pt]ex_headerInclude3.south)}] {\usebox{\headerIncludeBoxFour}};
+                        \node (ex_headerInclude4) [anchor=north, at={([yshift=-45pt]ex_headerInclude3.south)}] {\usebox{\headerIncludeBoxFour}};
                     \end{scope}
                     \node (ex_headerInclude4Block) [style_includeBox, fit=(ex_headerInclude4)] {};
                     \draw[style_includeShape] 
@@ -141,7 +141,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex_headerInclude5) [anchor=north, at={([yshift=-26pt]ex_headerInclude4.south)}] {\usebox{\headerIncludeBoxFive}};
+                        \node (ex_headerInclude5) [anchor=north, at={([yshift=-45pt]ex_headerInclude4.south)}] {\usebox{\headerIncludeBoxFive}};
                     \end{scope}
                     \node (ex_headerInclude5Block) [style_includeBox, fit=(ex_headerInclude5)] {};
                     \draw[style_includeShape] 
@@ -153,30 +153,30 @@
 
             \begin{scope}[on layer=level3]
                 \begin{scope}[on layer=level4]
-                    \node (ex_mainDecl) [anchor=north, at={([yshift=-25pt]ex_headerInclude5Block.south)}] {\usebox{\mainDeclarationBox}};
+                    \node (ex_mainDecl) [anchor=north, at={([yshift=-65pt]ex_headerInclude5Block.south)}] {\usebox{\mainDeclarationBox}};
                     
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex_coutHello) [anchor=north, at={([yshift=-22pt]ex_mainDecl.south)}] {\usebox{\coutHelloBox}};
+                            \node (ex_coutHello) [anchor=north, at={([yshift=-45pt]ex_mainDecl.south)}] {\usebox{\coutHelloBox}};
                         \end{scope}
                         \node (ex_coutHelloBlock) [style_coutBlock, fit=(ex_coutHello)] {};
                     \end{scope}
 
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex_coutExplain) [anchor=north, at={([yshift=-22pt]ex_coutHelloBlock.south)}] {\usebox{\coutExplainBox}};
+                            \node (ex_coutExplain) [anchor=north, at={([yshift=-45pt]ex_coutHelloBlock.south)}] {\usebox{\coutExplainBox}};
                         \end{scope}
                         \node (ex_coutExplainBlock) [style_coutBlock, fit=(ex_coutExplain)] {};
                     \end{scope}
 
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex_returnStmt) [anchor=north, at={([yshift=-22pt]ex_coutExplainBlock.south)}] {\usebox{\returnBox}};
+                            \node (ex_returnStmt) [anchor=north, at={([yshift=-45pt]ex_coutExplainBlock.south)}] {\usebox{\returnBox}};
                         \end{scope}
                         \node (ex_returnStmtBlock) [style_returnBlock, fit=(ex_returnStmt)] {};
                     \end{scope}
                     
-                    \node (ex_closeBrace) [anchor=north, at={([yshift=-22pt]ex_returnStmtBlock.south)}] {\usebox{\closeBraceBox}};
+                    \node (ex_closeBrace) [anchor=north, at={([yshift=-45pt]ex_returnStmtBlock.south)}] {\usebox{\closeBraceBox}};
                     \coordinate (ex_coutExplainLeft) at ([xshift=-90pt]ex_coutExplain.west);
                     \coordinate (ex_coutExplainRight) at ([xshift=90pt]ex_coutExplain.east);
                 \end{scope}
@@ -217,7 +217,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex2_headerInclude2) [anchor=north, at={([yshift=-26pt]ex2_headerInclude1.south)}] {\usebox{\headerIncludeBoxTwo}};
+                        \node (ex2_headerInclude2) [anchor=north, at={([yshift=-45pt]ex2_headerInclude1.south)}] {\usebox{\headerIncludeBoxTwo}};
                     \end{scope}
                     \node (ex2_headerInclude2Block) [style_includeBox, fit=(ex2_headerInclude2)] {};
                     \draw[style_includeShape] 
@@ -229,7 +229,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex2_headerInclude3) [anchor=north, at={([yshift=-26pt]ex2_headerInclude2.south)}] {\usebox{\headerIncludeBoxThree}};
+                        \node (ex2_headerInclude3) [anchor=north, at={([yshift=-45pt]ex2_headerInclude2.south)}] {\usebox{\headerIncludeBoxThree}};
                     \end{scope}
                     \node (ex2_headerInclude3Block) [style_includeBox, fit=(ex2_headerInclude3)] {};
                     \draw[style_includeShape] 
@@ -241,7 +241,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex2_headerInclude4) [anchor=north, at={([yshift=-26pt]ex2_headerInclude3.south)}] {\usebox{\headerIncludeBoxFour}};
+                        \node (ex2_headerInclude4) [anchor=north, at={([yshift=-45pt]ex2_headerInclude3.south)}] {\usebox{\headerIncludeBoxFour}};
                     \end{scope}
                     \node (ex2_headerInclude4Block) [style_includeBox, fit=(ex2_headerInclude4)] {};
                     \draw[style_includeShape] 
@@ -253,7 +253,7 @@
 
                 \begin{scope}[on layer=level3]
                     \begin{scope}[on layer=level4]
-                        \node (ex2_headerInclude5) [anchor=north, at={([yshift=-26pt]ex2_headerInclude4.south)}] {\usebox{\headerIncludeBoxFive}};
+                        \node (ex2_headerInclude5) [anchor=north, at={([yshift=-45pt]ex2_headerInclude4.south)}] {\usebox{\headerIncludeBoxFive}};
                     \end{scope}
                     \node (ex2_headerInclude5Block) [style_includeBox, fit=(ex2_headerInclude5)] {};
                     \draw[style_includeShape] 
@@ -265,30 +265,30 @@
 
             \begin{scope}[on layer=level3]
                 \begin{scope}[on layer=level4]
-                    \node (ex2_mainDecl) [anchor=north, at={([yshift=-25pt]ex2_headerInclude5Block.south)}] {\usebox{\mainDeclarationBox}};
+                    \node (ex2_mainDecl) [anchor=north, at={([yshift=-65pt]ex2_headerInclude5Block.south)}] {\usebox{\mainDeclarationBox}};
                     
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex2_coutHello) [anchor=north, at={([yshift=-22pt]ex2_mainDecl.south)}] {\usebox{\coutHelloBox}};
+                            \node (ex2_coutHello) [anchor=north, at={([yshift=-45pt]ex2_mainDecl.south)}] {\usebox{\coutHelloBox}};
                         \end{scope}
                         \node (ex2_coutHelloBlock) [style_coutBlock, fit=(ex2_coutHello)] {};
                     \end{scope}
 
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex2_coutExplain) [anchor=north, at={([yshift=-22pt]ex2_coutHelloBlock.south)}] {\usebox{\coutExplainBox}};
+                            \node (ex2_coutExplain) [anchor=north, at={([yshift=-45pt]ex2_coutHelloBlock.south)}] {\usebox{\coutExplainBox}};
                         \end{scope}
                         \node (ex2_coutExplainBlock) [style_coutBlock, fit=(ex2_coutExplain)] {};
                     \end{scope}
 
                     \begin{scope}[on layer=level5]
                         \begin{scope}[on layer=level6]
-                            \node (ex2_returnStmt) [anchor=north, at={([yshift=-22pt]ex2_coutExplainBlock.south)}] {\usebox{\returnBox}};
+                            \node (ex2_returnStmt) [anchor=north, at={([yshift=-45pt]ex2_coutExplainBlock.south)}] {\usebox{\returnBox}};
                         \end{scope}
                         \node (ex2_returnStmtBlock) [style_returnBlock, fit=(ex2_returnStmt)] {};
                     \end{scope}
                     
-                    \node (ex2_closeBrace) [anchor=north, at={([yshift=-22pt]ex2_returnStmtBlock.south)}] {\usebox{\closeBraceBox}};
+                    \node (ex2_closeBrace) [anchor=north, at={([yshift=-45pt]ex2_returnStmtBlock.south)}] {\usebox{\closeBraceBox}};
                     \coordinate (ex2_coutExplainLeft) at ([xshift=-90pt]ex2_coutExplain.west);
                     \coordinate (ex2_coutExplainRight) at ([xshift=90pt]ex2_coutExplain.east);
                 \end{scope}
@@ -321,5 +321,29 @@
                    yshift=-0.5\pgflinewidth, font=\bfseries,
                    text width=3.2cm, align=left] at (A.north west) {codeDrawn};
         \end{scope}
+
+        % Control flow arrows for example.cpp
+        \draw[inFileFlowArrow] (ex_headerInclude1Block.south) -- (ex_headerInclude2Block.north);
+        \draw[inFileFlowArrow] (ex_headerInclude2Block.south) -- (ex_headerInclude3Block.north);
+        \draw[inFileFlowArrow] (ex_headerInclude3Block.south) -- (ex_headerInclude4Block.north);
+        \draw[inFileFlowArrow] (ex_headerInclude4Block.south) -- (ex_headerInclude5Block.north);
+        \draw[inFileFlowArrow] (ex_headerInclude5Block.south) -- (ex_functionContent.north);
+
+        \draw[style_arrow] (ex_mainDecl.south) -- (ex_coutHelloBlock.north);
+        \draw[style_arrow] (ex_coutHelloBlock.south) -- (ex_coutExplainBlock.north);
+        \draw[style_arrow] (ex_coutExplainBlock.south) -- (ex_returnStmtBlock.north);
+        \draw[style_arrow] (ex_returnStmtBlock.south) -- (ex_closeBrace.north);
+
+        % Control flow arrows for example2.cpp
+        \draw[inFileFlowArrow] (ex2_headerInclude1Block.south) -- (ex2_headerInclude2Block.north);
+        \draw[inFileFlowArrow] (ex2_headerInclude2Block.south) -- (ex2_headerInclude3Block.north);
+        \draw[inFileFlowArrow] (ex2_headerInclude3Block.south) -- (ex2_headerInclude4Block.north);
+        \draw[inFileFlowArrow] (ex2_headerInclude4Block.south) -- (ex2_headerInclude5Block.north);
+        \draw[inFileFlowArrow] (ex2_headerInclude5Block.south) -- (ex2_functionContent.north);
+
+        \draw[style_arrow] (ex2_mainDecl.south) -- (ex2_coutHelloBlock.north);
+        \draw[style_arrow] (ex2_coutHelloBlock.south) -- (ex2_coutExplainBlock.north);
+        \draw[style_arrow] (ex2_coutExplainBlock.south) -- (ex2_returnStmtBlock.north);
+        \draw[style_arrow] (ex2_returnStmtBlock.south) -- (ex2_closeBrace.north);
     \end{tikzpicture}
 \end{document}

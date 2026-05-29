@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.11.0] - 2026-05-29
+### Added
+- Added the `arrows.meta` library to the TikZ library list in `codeDrawn.tex`.
+- Defined `style_arrow` in `cpp_styles.tex` as a thick, solid blue arrow (`draw=blue!80!black, -{Stealth[scale=1.2]}, thick`) for control flow between function statement blocks.
+- Defined `inFileFlowArrow` in `cpp_styles.tex` as a thick, dashed purple arrow (`draw=purple!80!black, -{Stealth[scale=1.2]}, dashed, thick`) for file-level execution flow.
+- Added control flow arrows connecting the statements within the main function (`mainDecl` -> `coutHelloBlock` -> `coutExplainBlock` -> `returnStmtBlock` -> `closeBrace`) in both `example.cpp` and `example2.cpp`.
+- Added file-level execution flow arrows connecting the `#include` blocks sequentially and pointing to the top of the main function container block (`headerInclude1` -> `headerInclude2` -> `headerInclude3` -> `headerInclude4` -> `headerInclude5` -> `functionContent`) in both `example.cpp` and `example2.cpp`.
+- Increased vertical spacing between all adjacent blocks in `example.cpp` and `example2.cpp` to a minimum of `45pt` (and `65pt` between include headers and function blocks) for a cleaner, balanced layout.
+
 ## [0.10.1] - 2026-05-29
 ### Fixed
 - Vertically aligned include headers (eliminating the "stairs" diagonal layout) and positioned each relative to the previous raw include statement's `south` anchor with a `yshift=-26pt` offset to ensure consistent vertical gaps.
