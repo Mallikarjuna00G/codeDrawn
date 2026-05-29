@@ -1,5 +1,16 @@
 # Release Notes
 
+## Release v0.10.0 (2026-05-29)
+
+### Highlights
+- **10 Additional Background Layers**: Expanded the layer stack with layers `level5` through `level14` in `codeDrawn.tex` to allow complex layering and multi-tier background shapes.
+- **Output Parallelogram Nodes**: Introduced `style_coutBlock` (using the `trapezium` shape) to display standard output (`std::cout`) statements as parallelograms.
+- **Capsule Terminator Nodes**: Introduced `style_returnBlock` (using the `rounded rectangle` shape) to represent `return` statement termination elements as capsule/stadium shapes.
+- **Miniature Document Imports**: Introduced `style_includeBox`/`style_includeShape` to render `#include` preprocessor header statements inside small document-style boxes with page-folded corners.
+- **Multi-Level Nesting**: Rendered include, output, and return blocks on higher overlay layers (`level3`/`level4` and `level5`/`level6`) with automatic vertical positioning to prevent overlapping.
+
+---
+
 ## Release v0.9.0 (2026-05-29)
 
 ### Highlights

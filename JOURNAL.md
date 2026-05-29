@@ -4,6 +4,12 @@
 
 ### Entries
 
+#### 13:25 - Layered Statement Shapes (cout, return, includes)
+* **Expanded Layers**: Added 10 more background layers (`level5` to `level14`) to the layer stack in `codeDrawn.tex`.
+* **Output Parallelogram**: Defined and applied `style_coutBlock` (using the `trapezium` shape from `shapes.geometric`) to standard output statements on layers `level5`/`level6`.
+* **Capsule Terminator**: Defined and applied `style_returnBlock` (using the `rounded rectangle` shape from `shapes.misc`) to return statements on layers `level5`/`level6`.
+* **Miniature Document Imports**: Defined and applied include directive styles (`style_includeBox`, `style_includeShape`, `style_includeCorner`) to wrap include headers on layers `level3`/`level4`.
+
 #### 13:05 - TikZ Styles Modularization & Separation
 * **Separate Style Sheet**: Extracted styling options into a new standalone file `cpp_styles.tex` to maintain drawings clean and modular.
 * **Function Block Style**: Defined `style_functionBlock` with independent padding control (`inner xsep=15pt` for horizontal and `inner ysep=8pt` for vertical space) to achieve clean margins around code lines.

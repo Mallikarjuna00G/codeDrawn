@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-05-29
+### Added
+- Expanded the layer stack in `codeDrawn.tex` with 10 additional custom drawing layers (`level5` through `level14`).
+- Defined `style_coutBlock` in `cpp_styles.tex` to render preprocessor/standard output nodes as parallelograms.
+- Defined `style_returnBlock` in `cpp_styles.tex` to render the function's return statements as capsule shapes (terminator notation).
+- Defined preprocessor include styles (`style_includeBox`, `style_includeShape`, `style_includeCorner`) in `cpp_styles.tex` to render imports as miniature document page icons.
+
+### Changed
+- Wrapped preprocessor include statements in a `level3`/`level4` layer hierarchy and fit them with miniature document shapes in both `example.cpp` and `example2.cpp`.
+- Wrapped `cout` output and `return` statements inside a `level5`/`level6` layer hierarchy, fitting them with their respective parallelogram and capsule shape containers.
+- Realigned layout positions inside `example.cpp` and `example2.cpp` to anchor nodes relative to the bounds of the preceding shape containers.
+
 ## [0.9.0] - 2026-05-29
 ### Added
 - Created `cpp_styles.tex` to define central, reusable TikZ styles for function blocks and document shapes.
