@@ -1,0 +1,27 @@
+\newsavebox{\addCppInclude}
+\begin{lrbox}{\addCppInclude}
+\begin{lstlisting}[firstnumber=1]
+#include "add.hpp"
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addCppFuncDef}
+\begin{lrbox}{\addCppFuncDef}
+\begin{lstlisting}
+int add(int a, int b) {
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addCppReturn}
+\begin{lrbox}{\addCppReturn}
+\begin{lstlisting}
+    return a + b;
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addCppClose}
+\begin{lrbox}{\addCppClose}
+\begin{lstlisting}
+}
+\end{lstlisting}
+\end{lrbox}

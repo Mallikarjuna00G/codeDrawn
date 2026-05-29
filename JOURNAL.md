@@ -4,6 +4,12 @@
 
 ### Entries
 
+#### 15:26 - Release v0.12.0: C++ Add Function Diagramming and Formatting
+* **C++ Add Function Files**: Created `add_hpp.tex` (declaring `int add(int a, int b);` with header guards) and `add_cpp.tex` (defining the function definition returning `a + b` with header inclusion).
+* **Inner Content Formatting**: Redesigned files inside the drawing to style preprocessor macros/inclusions inside `style_includeBox` shapes (document icons), wrap functions inside `style_functionBlock` boxes, and style return statements as capsules (`style_returnBlock`).
+* **Visual Execution Flows**: Connected file components and statements with dashed double file-execution arrows (`inFileFlowArrow`) and solid control-flow arrows (`style_arrow`) to represent program control paths.
+* **Vertical Layout Stack spacing**: Set a yshift starting offset of `24.0cm` above `example.cpp` to stack `includes` and `src` folders vertically with zero overlaps.
+
 #### 14:56 - Release v0.11.1: Folder Style Extraction
 * **Folder Icon Style Extraction**: Extracted inline styling for the main folder container body and top-left tab label into central reusable styles (`style_folderBody` and `style_folderTab`) in `cpp_styles.tex`, completing modular styling for all major components.
 

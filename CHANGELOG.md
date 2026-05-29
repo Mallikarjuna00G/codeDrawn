@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.12.0] - 2026-05-29
+### Added
+- Created `add_hpp.tex` containing C++ header guards (`#ifndef`, `#define`, `#endif`) and function declaration for the sum of two integers (`add`).
+- Created `add_cpp.tex` containing preprocessor inclusion (`#include "add.hpp"`) and function definition for the `add` function returning the sum of its two parameters.
+- Designed structured representations of `add.hpp` and `add.cpp` inside `includes` and `src` subfolders inside the `codeDrawn` UML package diagram.
+- Formatted preprocessor statements inside `style_includeBox` shapes (document icon styling), function definition inside `style_functionBlock` (rounded rectangle), and return statement inside `style_returnBlock` (capsule shape).
+- Connected the elements of both `add.hpp` and `add.cpp` with dashed double file-level execution flow arrows (`inFileFlowArrow`) and solid control flow arrows (`style_arrow`) to represent correct code flow.
+- Spaced the stacked folders vertically with a `24.0cm` top offset from `example.cpp` to prevent any layout overlaps.
+
 ## [0.11.1] - 2026-05-29
 ### Changed
 - Extracted inline styling for the main folder container body and tab label into central reusable styles (`style_folderBody` and `style_folderTab`) in `cpp_styles.tex` to improve code maintainability and separation of concerns.

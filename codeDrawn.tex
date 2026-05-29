@@ -57,6 +57,8 @@
 
 \begin{document}
     \input{example_cpp}
+    \input{add_hpp}
+    \input{add_cpp}
 
     \begin{tikzpicture}
         % Node at the center/front (on main layer)
@@ -313,8 +315,124 @@
 
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
-            % Main folder/package body
-            \node [style_folderBody, fit=(B) (B2) (B3)] (A) {};
+            % Define a starting coordinate for the top of add.cpp's contents
+            \coordinate (addCpp_top) at ([yshift=24.0cm]B2.north);
+
+            % ------------------- src folder & add.cpp -------------------
+            % 1. Position and draw content of add.cpp
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addCpp_include) [anchor=north, at={(addCpp_top)}] {\usebox{\addCppInclude}};
+                \end{scope}
+                \node (addCpp_includeBlock) [style_includeBox, fit=(addCpp_include)] {};
+                \draw[style_includeShape] 
+                    (addCpp_includeBlock.south west) -- (addCpp_includeBlock.north west) -- ([xshift=-0.25cm]addCpp_includeBlock.north east) 
+                    -- ([yshift=-0.25cm]addCpp_includeBlock.north east) -- (addCpp_includeBlock.south east) -- cycle;
+                \draw[style_includeCorner] 
+                    ([xshift=-0.25cm]addCpp_includeBlock.north east) |- ([yshift=-0.25cm]addCpp_includeBlock.north east) -- cycle;
+            \end{scope}
+
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addCpp_funcDef) [anchor=north, at={([yshift=-65pt]addCpp_includeBlock.south)}] {\usebox{\addCppFuncDef}};
+                    
+                    \begin{scope}[on layer=level5]
+                        \begin{scope}[on layer=level6]
+                            \node (addCpp_returnStmt) [anchor=north, at={([yshift=-45pt]addCpp_funcDef.south)}] {\usebox{\addCppReturn}};
+                        \end{scope}
+                        \node (addCpp_returnStmtBlock) [style_returnBlock, fit=(addCpp_returnStmt)] {};
+                    \end{scope}
+                    
+                    \node (addCpp_close) [anchor=north, at={([yshift=-45pt]addCpp_returnStmtBlock.south)}] {\usebox{\addCppClose}};
+                \end{scope}
+                \node (addCpp_functionContent) [style_functionBlock, fit=(addCpp_funcDef) (addCpp_returnStmtBlock) (addCpp_close)] {};
+            \end{scope}
+
+            % 2. Define addFile fitting add.cpp content
+            \node [fit=(addCpp_includeBlock) (addCpp_functionContent.north west) (addCpp_functionContent.south east), style_fileBox] (addFile) {};
+
+            % 3. Draw add.cpp file container (level2)
+            \begin{scope}[on layer=level2]
+                \draw[style_fileShape] 
+                    (addFile.south west) -- (addFile.north west) -- ([xshift=-0.4cm]addFile.north east) 
+                    -- ([yshift=-0.4cm]addFile.north east) -- (addFile.south east) -- cycle;
+                \draw[style_fileCorner] 
+                    ([xshift=-0.4cm]addFile.north east) |- ([yshift=-0.4cm]addFile.north east) -- cycle;
+                \node[style_fileLabel] at (addFile.north west) {add.cpp};
+            \end{scope}
+
+            % 4. Draw src folder fitting addFile (level1)
+            \begin{scope}[on layer=level1]
+                \node [style_folderBody, fit=(addFile)] (srcFolder) {};
+                \node [style_folderTab] at (srcFolder.north west) {src};
+            \end{scope}
+
+            % ------------------- includes folder & add.hpp -------------------
+            % 5. Position and draw content of add.hpp
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addHpp_line1) [anchor=north, at={([yshift=-2.2cm]srcFolder.south)}] {\usebox{\addHppHeaderGuardOne}};
+                \end{scope}
+                \node (addHpp_line1Block) [style_includeBox, fit=(addHpp_line1)] {};
+                \draw[style_includeShape] 
+                    (addHpp_line1Block.south west) -- (addHpp_line1Block.north west) -- ([xshift=-0.25cm]addHpp_line1Block.north east) 
+                    -- ([yshift=-0.25cm]addHpp_line1Block.north east) -- (addHpp_line1Block.south east) -- cycle;
+                \draw[style_includeCorner] 
+                    ([xshift=-0.25cm]addHpp_line1Block.north east) |- ([yshift=-0.25cm]addHpp_line1Block.north east) -- cycle;
+            \end{scope}
+
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addHpp_line2) [anchor=north, at={([yshift=-45pt]addHpp_line1.south)}] {\usebox{\addHppHeaderGuardTwo}};
+                \end{scope}
+                \node (addHpp_line2Block) [style_includeBox, fit=(addHpp_line2)] {};
+                \draw[style_includeShape] 
+                    (addHpp_line2Block.south west) -- (addHpp_line2Block.north west) -- ([xshift=-0.25cm]addHpp_line2Block.north east) 
+                    -- ([yshift=-0.25cm]addHpp_line2Block.north east) -- (addHpp_line2Block.south east) -- cycle;
+                \draw[style_includeCorner] 
+                    ([xshift=-0.25cm]addHpp_line2Block.north east) |- ([yshift=-0.25cm]addHpp_line2Block.north east) -- cycle;
+            \end{scope}
+
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addHpp_line3) [anchor=north, at={([yshift=-45pt]addHpp_line2Block.south)}] {\usebox{\addHppFuncDecl}};
+                \end{scope}
+                \node (addHpp_funcBlock) [style_functionBlock, fit=(addHpp_line3)] {};
+            \end{scope}
+
+            \begin{scope}[on layer=level3]
+                \begin{scope}[on layer=level4]
+                    \node (addHpp_line4) [anchor=north, at={([yshift=-45pt]addHpp_funcBlock.south)}] {\usebox{\addHppHeaderGuardThree}};
+                \end{scope}
+                \node (addHpp_line4Block) [style_includeBox, fit=(addHpp_line4)] {};
+                \draw[style_includeShape] 
+                    (addHpp_line4Block.south west) -- (addHpp_line4Block.north west) -- ([xshift=-0.25cm]addHpp_line4Block.north east) 
+                    -- ([yshift=-0.25cm]addHpp_line4Block.north east) -- (addHpp_line4Block.south east) -- cycle;
+                \draw[style_includeCorner] 
+                    ([xshift=-0.25cm]addHpp_line4Block.north east) |- ([yshift=-0.25cm]addHpp_line4Block.north east) -- cycle;
+            \end{scope}
+
+            % 6. Define addHppFile fitting add.hpp content
+            \node [fit=(addHpp_line1Block) (addHpp_line2Block) (addHpp_funcBlock) (addHpp_line4Block), style_fileBox] (addHppFile) {};
+
+            % 7. Draw add.hpp file container (level2)
+            \begin{scope}[on layer=level2]
+                \draw[style_fileShape] 
+                    (addHppFile.south west) -- (addHppFile.north west) -- ([xshift=-0.4cm]addHppFile.north east) 
+                    -- ([yshift=-0.4cm]addHppFile.north east) -- (addHppFile.south east) -- cycle;
+                \draw[style_fileCorner] 
+                    ([xshift=-0.4cm]addHppFile.north east) |- ([yshift=-0.4cm]addHppFile.north east) -- cycle;
+                \node[style_fileLabel] at (addHppFile.north west) {add.hpp};
+            \end{scope}
+
+            % 8. Draw includes folder fitting addHppFile (level1)
+            \begin{scope}[on layer=level1]
+                \node [style_folderBody, fit=(addHppFile)] (includeFolder) {};
+                \node [style_folderTab] at (includeFolder.north west) {includes};
+            \end{scope}
+
+            % 9. Main folder/package body fitting everything
+            \node [style_folderBody, fit=(includeFolder) (srcFolder) (B) (B2) (B3)] (A) {};
             % Folder/package tab at the top-left
             \node [style_folderTab] at (A.north west) {codeDrawn};
         \end{scope}
@@ -342,5 +460,15 @@
         \draw[style_arrow] (ex2_coutHelloBlock.south) -- (ex2_coutExplainBlock.north);
         \draw[style_arrow] (ex2_coutExplainBlock.south) -- (ex2_returnStmtBlock.north);
         \draw[style_arrow] (ex2_returnStmtBlock.south) -- (ex2_closeBrace.north);
+
+        % Control/file flow arrows for add.hpp
+        \draw[inFileFlowArrow] (addHpp_line1Block.south) -- (addHpp_line2Block.north);
+        \draw[inFileFlowArrow] (addHpp_line2Block.south) -- (addHpp_funcBlock.north);
+        \draw[inFileFlowArrow] (addHpp_funcBlock.south) -- (addHpp_line4Block.north);
+
+        % Control/file flow arrows for add.cpp
+        \draw[inFileFlowArrow] (addCpp_includeBlock.south) -- (addCpp_functionContent.north);
+        \draw[style_arrow] (addCpp_funcDef.south) -- (addCpp_returnStmtBlock.north);
+        \draw[style_arrow] (addCpp_returnStmtBlock.south) -- (addCpp_close.north);
     \end{tikzpicture}
 \end{document}

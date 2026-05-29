@@ -1,5 +1,16 @@
 # Release Notes
 
+## Release v0.12.0 (2026-05-29)
+
+### Highlights
+- **C++ Add Function Files**: Created `add_hpp.tex` and `add_cpp.tex` containing C++ function declaration and definition for summing two integers, complete with header guards and inclusions.
+- **Structured Subfolders Representation**: Placed `add.hpp` inside an `includes` subfolder and `add.cpp` inside a `src` subfolder within the main `codeDrawn` package.
+- **Layered Code Shapes**: Formatted preprocessor guards and inclusions inside miniature document shapes, the function definition inside a rounded function block, and the return statement inside a capsule terminator shape.
+- **Code Flow Arrow Visuals**: Linked header guards, declarations, inclusions, and function statements with dashed file-level execution flow and solid inner function control flow arrows.
+- **Overlap Prevention Spacing**: Configured a `24.0cm` top offset from `example.cpp` to stack folders vertically without any coordinate overlaps or rendering collisions.
+
+---
+
 ## Release v0.11.1 (2026-05-29)
 
 ### Highlights

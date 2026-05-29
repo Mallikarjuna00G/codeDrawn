@@ -1,0 +1,27 @@
+\newsavebox{\addHppHeaderGuardOne}
+\begin{lrbox}{\addHppHeaderGuardOne}
+\begin{lstlisting}[firstnumber=1]
+#ifndef ADD_HPP
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addHppHeaderGuardTwo}
+\begin{lrbox}{\addHppHeaderGuardTwo}
+\begin{lstlisting}
+#define ADD_HPP
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addHppFuncDecl}
+\begin{lrbox}{\addHppFuncDecl}
+\begin{lstlisting}
+int add(int a, int b);
+\end{lstlisting}
+\end{lrbox}
+
+\newsavebox{\addHppHeaderGuardThree}
+\begin{lrbox}{\addHppHeaderGuardThree}
+\begin{lstlisting}
+#endif // ADD_HPP
+\end{lstlisting}
+\end{lrbox}
