@@ -1,5 +1,12 @@
 # Release Notes
 
+## Release v0.11.1 (2026-05-29)
+
+### Highlights
+- **Folder Icon Style Extraction**: Extracted inline styling for the main folder container body and top-left tab label into central reusable styles (`style_folderBody` and `style_folderTab`) in `cpp_styles.tex`, completing modular styling for all major components.
+
+---
+
 ## Release v0.11.0 (2026-05-29)
 
 ### Highlights

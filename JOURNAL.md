@@ -4,6 +4,9 @@
 
 ### Entries
 
+#### 14:56 - Release v0.11.1: Folder Style Extraction
+* **Folder Icon Style Extraction**: Extracted inline styling for the main folder container body and top-left tab label into central reusable styles (`style_folderBody` and `style_folderTab`) in `cpp_styles.tex`, completing modular styling for all major components.
+
 #### 14:00 - Release v0.11.0: Control Flow and File Flow Arrows
 * **Control Flow Arrows**: Placed thick, solid blue arrows with Stealth tips connecting sequential execution steps (`main` declaration -> `cout` outputs -> `return` statement -> closing brace) inside the function block of both `example.cpp` and `example2.cpp`.
 * **File-Level Execution Flow Arrows**: Added a new style `inFileFlowArrow` to connect file sections (sequential preprocessor `#include` directives down to the main function container). These are styled as dashed, purple arrows to clearly differentiate preprocessor execution/import flow from inner function control flow.

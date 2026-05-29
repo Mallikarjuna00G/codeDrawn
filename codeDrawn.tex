@@ -314,12 +314,9 @@
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
             % Main folder/package body
-            \node [draw=purple!80!black, fill=purple!20, fit=(B) (B2) (B3), inner sep=15pt] (A) {};
+            \node [style_folderBody, fit=(B) (B2) (B3)] (A) {};
             % Folder/package tab at the top-left
-            \node [draw=purple!80!black, fill=purple!20, anchor=south west, 
-                   minimum height=0.4cm, minimum width=1.2cm, xshift=2pt, 
-                   yshift=-0.5\pgflinewidth, font=\bfseries,
-                   text width=3.2cm, align=left] at (A.north west) {codeDrawn};
+            \node [style_folderTab] at (A.north west) {codeDrawn};
         \end{scope}
 
         % Control flow arrows for example.cpp
