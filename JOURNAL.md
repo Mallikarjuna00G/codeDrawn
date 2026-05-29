@@ -4,6 +4,10 @@
 
 ### Entries
 
+#### 21:12 - Release v0.15.0: Reusable Macro-based File Outline Refactoring
+* **Reusable File Outline Macro**: Defined a central reusable `\drawFileOutline` command in `cpp_styles.tex` to draw file document shapes with folded page corners.
+* **Refactored File Outlines**: Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `main_cpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use the new macro, replacing 5 duplicated multi-line outline drawing code blocks with clean, single-line macro calls.
+
 #### 21:05 - Release v0.14.0: Reusable Macro-based Include Block Refactoring
 * **Reusable Include Macro**: Extracted repeated TikZ drawing logic for C++ include header document shapes into a centralized `\drawIncludeBlock` command in `cpp_styles.tex`.
 * **Diagram Code De-duplication**: Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use the new macro, cleaning up 14 duplicated code blocks into single-line macro calls and making the drawing source files much more readable.

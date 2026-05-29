@@ -17,12 +17,7 @@
 \begin{scope}[on layer=level1]
     \node [fit=(C), style_fileBox] (main_cpp) {};
     % Draw the file/document shape
-    \draw[style_fileShape] 
-        (main_cpp.south west) -- (main_cpp.north west) -- ([xshift=-0.4cm]main_cpp.north east) 
-        -- ([yshift=-0.4cm]main_cpp.north east) -- (main_cpp.south east) -- cycle;
-    % Draw the file corner (dog-ear)
-    \draw[style_fileCorner] 
-        ([xshift=-0.4cm]main_cpp.north east) |- ([yshift=-0.4cm]main_cpp.north east) -- cycle;
+    \drawFileOutline{main_cpp}
     % File label
     \node[style_fileLabel] at (main_cpp.north west) {main.cpp};
 \end{scope}

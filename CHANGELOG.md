@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - 2026-05-29
+### Added
+- Created a custom LaTeX command `\drawFileOutline` inside `cpp_styles.tex` to encapsulate the drawing commands for file/document outline shapes with dog-ear corners.
+
+### Changed
+- Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `main_cpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use `\drawFileOutline` instead of repeating duplicate shape-drawing and corner-folding code, reducing 5 multi-line outline drawing codeblocks to clean, single-line calls.
+
 ## [0.14.0] - 2026-05-29
 ### Added
 - Created a custom LaTeX command `\drawIncludeBlock` inside `cpp_styles.tex` to encapsulate the drawing commands for preprocessor `#include` shapes.

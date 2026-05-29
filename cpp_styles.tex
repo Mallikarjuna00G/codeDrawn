@@ -95,3 +95,12 @@
     \draw[style_includeCorner] 
         ([xshift=-0.25cm]#1.north east) |- ([yshift=-0.25cm]#1.north east) -- cycle;
 }
+
+% Helper to draw a standard file/document outline shape (takes: 1=file container node name)
+\newcommand{\drawFileOutline}[1]{%
+    \draw[style_fileShape] 
+        (#1.south west) -- (#1.north west) -- ([xshift=-0.4cm]#1.north east) 
+        -- ([yshift=-0.4cm]#1.north east) -- (#1.south east) -- cycle;
+    \draw[style_fileCorner] 
+        ([xshift=-0.4cm]#1.north east) |- ([yshift=-0.4cm]#1.north east) -- cycle;
+}

@@ -30,10 +30,6 @@
 
 % 3. Draw add.cpp file container (level2)
 \begin{scope}[on layer=level2]
-    \draw[style_fileShape] 
-        (add_cpp_file.south west) -- (add_cpp_file.north west) -- ([xshift=-0.4cm]add_cpp_file.north east) 
-        -- ([yshift=-0.4cm]add_cpp_file.north east) -- (add_cpp_file.south east) -- cycle;
-    \draw[style_fileCorner] 
-        ([xshift=-0.4cm]add_cpp_file.north east) |- ([yshift=-0.4cm]add_cpp_file.north east) -- cycle;
+    \drawFileOutline{add_cpp_file}
     \node[style_fileLabel] at (add_cpp_file.north west) {add.cpp};
 \end{scope}

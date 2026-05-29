@@ -75,12 +75,7 @@
     % B coordinates defined by fitting contents directly
     \node [fit=(ex_headerInclude1Block) (ex_functionContent.north west) (ex_functionContent.south east), style_fileBox] (example_cpp) {};
     % Draw the file/document shape
-    \draw[style_fileShape] 
-        (example_cpp.south west) -- (example_cpp.north west) -- ([xshift=-0.4cm]example_cpp.north east) 
-        -- ([yshift=-0.4cm]example_cpp.north east) -- (example_cpp.south east) -- cycle;
-    % Draw the file corner (dog-ear)
-    \draw[style_fileCorner] 
-        ([xshift=-0.4cm]example_cpp.north east) |- ([yshift=-0.4cm]example_cpp.north east) -- cycle;
+    \drawFileOutline{example_cpp}
     % File label
     \node[style_fileLabel] at (example_cpp.north west) {example.cpp};
 \end{scope}

@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.15.0 (2026-05-29)
+
+### Highlights
+- **Centralized File Outline Macro**: Created a custom reusable LaTeX macro `\drawFileOutline` to encapsulate the drawing commands for file/document outline shapes with dog-ear corners.
+- **Widespread Code Deduplication**: Replaced 5 instances of duplicate multi-line TikZ drawing code blocks (representing file outlines) with clean, single-line macro calls across all C++ diagram nodes.
+
+---
+
 ## Release v0.14.0 (2026-05-29)
 
 ### Highlights
