@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.14.0] - 2026-05-29
+### Added
+- Created a custom LaTeX command `\drawIncludeBlock` inside `cpp_styles.tex` to encapsulate the drawing commands for preprocessor `#include` shapes.
+
+### Changed
+- Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use `\drawIncludeBlock` instead of repeating duplicate shape-drawing and corner-folding code, reducing 14 separate 6-line codeblocks to concise single-line calls.
+
 ## [0.13.0] - 2026-05-29
 ### Added
 - Defined `include_folder_top` and `src_folder_top` directly in `codeDrawn.tex` to simplify path structures and decouple coordinate definitions from sub-file inputs.

@@ -6,12 +6,7 @@
     \begin{scope}[on layer=level4]
         \node (add_cpp_include) [anchor=north, at={(add_cpp_top)}] {\usebox{\addCppInclude}};
     \end{scope}
-    \node (add_cpp_includeBlock) [style_includeBox, fit=(add_cpp_include)] {};
-    \draw[style_includeShape] 
-        (add_cpp_includeBlock.south west) -- (add_cpp_includeBlock.north west) -- ([xshift=-0.25cm]add_cpp_includeBlock.north east) 
-        -- ([yshift=-0.25cm]add_cpp_includeBlock.north east) -- (add_cpp_includeBlock.south east) -- cycle;
-    \draw[style_includeCorner] 
-        ([xshift=-0.25cm]add_cpp_includeBlock.north east) |- ([yshift=-0.25cm]add_cpp_includeBlock.north east) -- cycle;
+    \drawIncludeBlock{add_cpp_includeBlock}{add_cpp_include}
 \end{scope}
 
 \begin{scope}[on layer=level3]

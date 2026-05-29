@@ -4,6 +4,10 @@
 
 ### Entries
 
+#### 21:05 - Release v0.14.0: Reusable Macro-based Include Block Refactoring
+* **Reusable Include Macro**: Extracted repeated TikZ drawing logic for C++ include header document shapes into a centralized `\drawIncludeBlock` command in `cpp_styles.tex`.
+* **Diagram Code De-duplication**: Refactored `add_cpp_tex.tex`, `add_hpp_tex.tex`, `example_cpp_tex.tex`, and `example2_cpp_tex.tex` to use the new macro, cleaning up 14 duplicated code blocks into single-line macro calls and making the drawing source files much more readable.
+
 #### 20:30 - Release v0.13.0: TikZ Alignment, Positioning, and Syntax Fixes
 * **Valid LaTeX Savebox Names**: Renamed C++ saveboxes in `src/add_cpp.tex` and their references from `\add_cppInclude`, `\add_cppFuncDef`, etc. to camelCase (`\addCppInclude`, `\addCppFuncDef`, etc.) because LaTeX command/macro names cannot contain underscores by default.
 * **Separation of Fit and At keys**: Fixed layout displacement where folder and file nodes used both `fit` and `at (coordinate)`. Combining them forced the center of the bounding boxes to the top-anchored coordinate, shifting the outlines away from the contents (leaving empty space at the top and cutting off contents at the bottom). Resolved this by positioning the innermost contents at the coordinate and letting container nodes `fit` naturally.

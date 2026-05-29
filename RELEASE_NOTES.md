@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.14.0 (2026-05-29)
+
+### Highlights
+- **Centralized Include Block Macro**: Defined a custom reusable LaTeX macro `\drawIncludeBlock` to draw document shapes with dog-ear corner folds for preprocessor headers.
+- **Widespread Code Deduplication**: Replaced 14 instances of duplicate 6-line TikZ drawing code blocks inside the C++ package drawings with clean, single-line macro calls, significantly reducing file sizes and improving maintainability.
+
+---
+
 ## Release v0.13.0 (2026-05-29)
 
 ### Highlights

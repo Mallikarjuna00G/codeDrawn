@@ -7,60 +7,35 @@
             \begin{scope}[on layer=level4]
                 \node (ex2_headerInclude1) [anchor=north, at={(example2_cpp_top)}] {\usebox{\headerIncludeBoxOne}};
             \end{scope}
-            \node (ex2_headerInclude1Block) [style_includeBox, fit=(ex2_headerInclude1)] {};
-            \draw[style_includeShape] 
-                (ex2_headerInclude1Block.south west) -- (ex2_headerInclude1Block.north west) -- ([xshift=-0.25cm]ex2_headerInclude1Block.north east) 
-                -- ([yshift=-0.25cm]ex2_headerInclude1Block.north east) -- (ex2_headerInclude1Block.south east) -- cycle;
-            \draw[style_includeCorner] 
-                ([xshift=-0.25cm]ex2_headerInclude1Block.north east) |- ([yshift=-0.25cm]ex2_headerInclude1Block.north east) -- cycle;
+            \drawIncludeBlock{ex2_headerInclude1Block}{ex2_headerInclude1}
         \end{scope}
 
         \begin{scope}[on layer=level3]
             \begin{scope}[on layer=level4]
                 \node (ex2_headerInclude2) [anchor=north, at={([yshift=-45pt]ex2_headerInclude1.south)}] {\usebox{\headerIncludeBoxTwo}};
             \end{scope}
-            \node (ex2_headerInclude2Block) [style_includeBox, fit=(ex2_headerInclude2)] {};
-            \draw[style_includeShape] 
-                (ex2_headerInclude2Block.south west) -- (ex2_headerInclude2Block.north west) -- ([xshift=-0.25cm]ex2_headerInclude2Block.north east) 
-                -- ([yshift=-0.25cm]ex2_headerInclude2Block.north east) -- (ex2_headerInclude2Block.south east) -- cycle;
-            \draw[style_includeCorner] 
-                ([xshift=-0.25cm]ex2_headerInclude2Block.north east) |- ([yshift=-0.25cm]ex2_headerInclude2Block.north east) -- cycle;
+            \drawIncludeBlock{ex2_headerInclude2Block}{ex2_headerInclude2}
         \end{scope}
 
         \begin{scope}[on layer=level3]
             \begin{scope}[on layer=level4]
                 \node (ex2_headerInclude3) [anchor=north, at={([yshift=-45pt]ex2_headerInclude2.south)}] {\usebox{\headerIncludeBoxThree}};
             \end{scope}
-            \node (ex2_headerInclude3Block) [style_includeBox, fit=(ex2_headerInclude3)] {};
-            \draw[style_includeShape] 
-                (ex2_headerInclude3Block.south west) -- (ex2_headerInclude3Block.north west) -- ([xshift=-0.25cm]ex2_headerInclude3Block.north east) 
-                -- ([yshift=-0.25cm]ex2_headerInclude3Block.north east) -- (ex2_headerInclude3Block.south east) -- cycle;
-            \draw[style_includeCorner] 
-                ([xshift=-0.25cm]ex2_headerInclude3Block.north east) |- ([yshift=-0.25cm]ex2_headerInclude3Block.north east) -- cycle;
+            \drawIncludeBlock{ex2_headerInclude3Block}{ex2_headerInclude3}
         \end{scope}
 
         \begin{scope}[on layer=level3]
             \begin{scope}[on layer=level4]
                 \node (ex2_headerInclude4) [anchor=north, at={([yshift=-45pt]ex2_headerInclude3.south)}] {\usebox{\headerIncludeBoxFour}};
             \end{scope}
-            \node (ex2_headerInclude4Block) [style_includeBox, fit=(ex2_headerInclude4)] {};
-            \draw[style_includeShape] 
-                (ex2_headerInclude4Block.south west) -- (ex2_headerInclude4Block.north west) -- ([xshift=-0.25cm]ex2_headerInclude4Block.north east) 
-                -- ([yshift=-0.25cm]ex2_headerInclude4Block.north east) -- (ex2_headerInclude4Block.south east) -- cycle;
-            \draw[style_includeCorner] 
-                ([xshift=-0.25cm]ex2_headerInclude4Block.north east) |- ([yshift=-0.25cm]ex2_headerInclude4Block.north east) -- cycle;
+            \drawIncludeBlock{ex2_headerInclude4Block}{ex2_headerInclude4}
         \end{scope}
 
         \begin{scope}[on layer=level3]
             \begin{scope}[on layer=level4]
                 \node (ex2_headerInclude5) [anchor=north, at={([yshift=-45pt]ex2_headerInclude4.south)}] {\usebox{\headerIncludeBoxFive}};
             \end{scope}
-            \node (ex2_headerInclude5Block) [style_includeBox, fit=(ex2_headerInclude5)] {};
-            \draw[style_includeShape] 
-                (ex2_headerInclude5Block.south west) -- (ex2_headerInclude5Block.north west) -- ([xshift=-0.25cm]ex2_headerInclude5Block.north east) 
-                -- ([yshift=-0.25cm]ex2_headerInclude5Block.north east) -- (ex2_headerInclude5Block.south east) -- cycle;
-            \draw[style_includeCorner] 
-                ([xshift=-0.25cm]ex2_headerInclude5Block.north east) |- ([yshift=-0.25cm]ex2_headerInclude5Block.north east) -- cycle;
+            \drawIncludeBlock{ex2_headerInclude5Block}{ex2_headerInclude5}
         \end{scope}
 
         \begin{scope}[on layer=level3]

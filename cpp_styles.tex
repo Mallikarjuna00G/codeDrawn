@@ -85,3 +85,13 @@
         align=left
     }
 }
+
+% Helper to draw a standard include block (takes: 1=block node name, 2=content node name to fit)
+\newcommand{\drawIncludeBlock}[2]{%
+    \node (#1) [style_includeBox, fit=(#2)] {};
+    \draw[style_includeShape] 
+        (#1.south west) -- (#1.north west) -- ([xshift=-0.25cm]#1.north east) 
+        -- ([yshift=-0.25cm]#1.north east) -- (#1.south east) -- cycle;
+    \draw[style_includeCorner] 
+        ([xshift=-0.25cm]#1.north east) |- ([yshift=-0.25cm]#1.north east) -- cycle;
+}
