@@ -20,7 +20,11 @@
     stringstyle=\color{purple!80!black},
     directivestyle=\color{purple},
     showstringspaces=false,
-    linewidth=\linewidth
+    linewidth=\linewidth,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    numbersep=5pt,
+    firstnumber=last
 }
 
 % Declare 5 custom layers + main (level0 is deepest, level4 is top-most custom layer)
@@ -77,11 +81,11 @@
         % For file: example.cpp
         \begin{scope}[on layer=level1]
             \begin{scope}[on layer=level2]
-                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B.north east)}] {\usebox{\headerIncludeBox}};
-                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
-                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
-                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
-                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B.north east)}] {\usebox{\headerIncludeBoxOne}};
+                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBoxTwo}};
+                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBoxThree}};
+                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBoxFour}};
+                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBoxFive}};
 
                 \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
                 \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};
@@ -111,11 +115,11 @@
         % For file: example2.cpp
         \begin{scope}[on layer=level1]
             \begin{scope}[on layer=level2]
-                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBox}};
-                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
-                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
-                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
-                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+                \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBoxOne}};
+                \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBoxTwo}};
+                \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBoxThree}};
+                \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBoxFour}};
+                \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBoxFive}};
 
                 \node (mainDecl) [anchor=north west, at={(headerInclude5.south west)}, yshift=-10pt] {\usebox{\mainDeclarationBox}};
                 \node (coutHello) [anchor=north west, at={(mainDecl.south west)}, yshift=-5pt] {\usebox{\coutHelloBox}};

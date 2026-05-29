@@ -4,6 +4,11 @@
 
 ### Entries
 
+#### 12:28 - Continuous Line Numbering in Files
+* **Sequential Numbering**: Configured global listings settings to enable line numbers on the left (`numbers=left`, `numberstyle=\tiny\color{gray}`, `numbersep=5pt`, `firstnumber=last`).
+* **Include Box Division**: Split the single `#include` savebox into five separate saveboxes (`\headerIncludeBoxOne` to `\headerIncludeBoxFive`). Set `firstnumber=1` on the first one to start the sequence at 1. Since subsequent boxes default to `firstnumber=last`, they automatically continue the numbering sequence (1 to 20) across all split code boxes.
+* **TikZ Layout Update**: Updated `codeDrawn.tex` to render `headerIncludeBoxOne` to `Five` sequentially.
+
 #### 12:05 - Granular Savebox Splitting & Listings Fixes
 * **Savebox Splitting**: Split `\functionMainBox` into five separate saveboxes in `example_cpp.tex` to align `int main() {`, `std::cout` statements, `return 0;`, and `}` as individual layout elements in the diagram.
 * **Layout Left-alignment**: Replaced the center-aligning `below=of` positioning for code blocks with left-aligned `anchor=north west, at={(prev.south west)}` offsets to ensure a clean, natural code look.

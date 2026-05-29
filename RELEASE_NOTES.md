@@ -1,5 +1,13 @@
 # Release Notes
 
+## Release v0.8.3 (2026-05-29)
+
+### Highlights
+- **Sequential Line Numbering**: Added line numbers to all code listings inside the document nodes. Configured the numbering globally (`numbers=left`) to flow as a continuous sequence within each file.
+- **Header Include Box Division**: Split the reusable `#include` box into five individual saveboxes (`\headerIncludeBoxOne` to `\headerIncludeBoxFive`) with an explicit reset (`firstnumber=1`) on the first box to kick off and continue the line numbers correctly from 1 to 20.
+
+---
+
 ## Release v0.8.2 (2026-05-29)
 
 ### Highlights

@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.3] - 2026-05-29
+### Added
+- Enabled line numbering in code listings globally (`numbers=left`) with continuous sequence line numbers within each file (`firstnumber=last`).
+- Split the include savebox into five separate saveboxes (`\headerIncludeBoxOne` to `\headerIncludeBoxFive`) with `firstnumber=1` set on the first include box to start and continue numbering correctly.
+
 ## [0.8.2] - 2026-05-29
 ### Added
 - Added `example_cpp.tex` containing C++ code block saveboxes.
