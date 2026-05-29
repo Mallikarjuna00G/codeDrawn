@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-05-29
+### Added
+- Added support for a third nested file `example2.cpp` (`B3`) positioned to the right of `example.cpp` (`B2`).
+- Configured folder `A` to dynamically fit all three nested files (`B`, `B2`, `B3`).
+
+### Changed
+- Restored custom file/document shape (orange fill with folded corner) for `example.cpp` (`B2`) and applied it to `example2.cpp` (`B3`).
+- Refactored positioning of nested contents using relative anchor-based positioning (`at={([xshift=1.8cm, yshift=-25pt]X.north east)}`) to resolve a layout circular dependency and ensure side-by-side alignment.
+
+## [0.7.0] - 2026-05-25
+### Changed
+- Replaced node `B2`'s custom file/document shape with a standard UML activity diagram action block representation (rounded rectangle styled with blue borders and light blue fill).
+
 ## [0.6.0] - 2026-05-25
 ### Added
 - Added support for multiple files nested side-by-side (`main.cpp` and `example.cpp`) inside the main `codeDrawn` folder.

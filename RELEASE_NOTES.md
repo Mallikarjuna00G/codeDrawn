@@ -1,5 +1,22 @@
 # Release Notes
 
+## Release v0.8.0 (2026-05-29)
+
+### Highlights
+- **Relative Anchor Positioning**: Avoided manual shifts and circular layout dependencies by anchoring the nested content directly to the parent folder's top-right (`north east`) offset. This ensures perfect side-by-side alignment of file boxes.
+- **Horizontal Scaling with Three Files**: Added a third nested document `example2.cpp` (`B3`) to demonstrate clean horizontal layout scaling. 
+- **Restored Custom File Shape**: Standardized `example.cpp` (`B2`) and `example2.cpp` (`B3`) to use the custom orange dog-ear document shape.
+- **Dynamic Bounding Box**: Configured folder `A` to automatically envelop all three files (`B`, `B2`, and `B3`) using `fit=(B) (B2) (B3)`.
+
+---
+
+## Release v0.7.0 (2026-05-25)
+
+### Highlights
+- **UML Activity Diagram Action Block**: Converted the `B2` shape (`example.cpp`) into a standard rounded rectangle action block (blue fill and border).
+
+---
+
 ## Release v0.6.0 (2026-05-25)
 
 ### Highlights

@@ -2,7 +2,16 @@
 
 \usepackage{tikz}
 \usepackage[none]{hyphenat}
+\usepackage{listings}
 \usetikzlibrary{positioning, backgrounds, fit}
+
+% Configure listings for C++
+\lstset{
+    language=C++,
+    basicstyle=\ttfamily\small,
+    columns=fullflexible,
+    keepspaces=true
+}
 
 % Declare 5 custom layers + main (level0 is deepest, level4 is top-most custom layer)
 \pgfdeclarelayer{level0}
@@ -21,6 +30,13 @@
 }
 
 \begin{document}
+    \newsavebox{\headerIncludeBox}
+    \begin{lrbox}{\headerIncludeBox}
+\begin{lstlisting}
+#include <iostream>
+\end{lstlisting}
+    \end{lrbox}
+
     \begin{tikzpicture}
         % Node at the center/front (on main layer)
         \node [draw=green, fill=yellow, minimum size=1cm] (E) {E};
@@ -35,6 +51,7 @@
             \node [draw=red, fill=pink, fit=(D)] (C) {C};
         \end{scope}
 
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%
         \begin{scope}[on layer=level1]
             % B coordinates defined by fitting C
             \node [fit=(C), inner sep=25pt] (B) {};
@@ -49,10 +66,22 @@
             \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
                   xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B.north west) {main.cpp};
         \end{scope}
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% main.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % For file: example.cpp
+        \begin{scope}[on layer=level2]
+            \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B.north east)}] {\usebox{\headerIncludeBox}};
+            \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
+            \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
+            \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
+            \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+            \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+        \end{scope}
 
         \begin{scope}[on layer=level1]
             % B coordinates defined by fitting C
-            \node [fit=(C), inner sep=25pt, right=of B] (B2) {};
+            \node [fit=(exampleFileContent), inner sep=25pt] (B2) {};
             % Draw the file/document shape
             \draw[draw=orange, fill=orange!30] 
                 (B2.south west) -- (B2.north west) -- ([xshift=-0.4cm]B2.north east) 
@@ -64,11 +93,39 @@
             \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
                   xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B2.north west) {example.cpp};
         \end{scope}
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% example2.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
+        % For file: example.cpp
+        \begin{scope}[on layer=level2]
+            \node (headerInclude1) [anchor=north west, at={([xshift=1.8cm, yshift=-25pt]B2.north east)}] {\usebox{\headerIncludeBox}};
+            \node (headerInclude2) [below=of headerInclude1] {\usebox{\headerIncludeBox}};
+            \node (headerInclude3) [below=of headerInclude2] {\usebox{\headerIncludeBox}};
+            \node (headerInclude4) [below=of headerInclude3] {\usebox{\headerIncludeBox}};
+            \node (headerInclude5) [below=of headerInclude4] {\usebox{\headerIncludeBox}};
+            \node (exampleFileContent) [fit=(headerInclude1) (headerInclude2) (headerInclude3) (headerInclude4) (headerInclude5)] {};
+        \end{scope}
+
+        \begin{scope}[on layer=level1]
+            % B coordinates defined by fitting C
+            \node [fit=(exampleFileContent), inner sep=25pt] (B3) {};
+            % Draw the file/document shape
+            \draw[draw=orange, fill=orange!30] 
+                (B3.south west) -- (B3.north west) -- ([xshift=-0.4cm]B3.north east) 
+                -- ([yshift=-0.4cm]B3.north east) -- (B3.south east) -- cycle;
+            % Draw the folded corner (dog-ear)
+            \draw[draw=orange, fill=orange!10] 
+                ([xshift=-0.4cm]B3.north east) |- ([yshift=-0.4cm]B3.north east) -- cycle;
+            % File label
+            \node[anchor=north west, font=\bfseries\footnotesize, text=orange!80!black, 
+                  xshift=5pt, yshift=-5pt, text width=2.6cm, align=left] at (B3.north west) {example2.cpp};
+        \end{scope}
+        %%%%%%%%%%%%%%%%%%%%%%%%%%% example.cpp %%%%%%%%%%%%%%%%%%%%%%%%%%%
 
         % Level 0 background (contains B - bottom-most)
         \begin{scope}[on layer=level0]
             % Main folder/package body
-            \node [draw=purple!80!black, fill=purple!20, fit=(B) (B2), inner sep=15pt] (A) {};
+            \node [draw=purple!80!black, fill=purple!20, fit=(B) (B2) (B3), inner sep=15pt] (A) {};
             % Folder/package tab at the top-left
             \node [draw=purple!80!black, fill=purple!20, anchor=south west, 
                    minimum height=0.4cm, minimum width=1.2cm, xshift=2pt, 

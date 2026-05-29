@@ -1,8 +1,22 @@
 # Project Journal
 
+## 2026-05-29 (Friday)
+
+### Entries
+
+#### 10:40 - Relative Positioning & Horizontal Scaling
+Resolved a layout overlapping issue where nested contents for `example.cpp` were appearing too low and overlapping with `main.cpp`.
+* **Root Cause**: The layout had a circular dependency where `headerInclude1` was positioned relative to `exampleFileContent`'s top-left, but `exampleFileContent` was a `fit` node that determined its position and size based on `headerInclude1`. This caused rendering displacement.
+* **Fix**: Positioned the first nested code line (`headerInclude1`) relative to the previous file container's top-right corner (`B.north east`) with a constant offset (`xshift=1.8cm, yshift=-25pt`). Removed manual positioning from the `fit` node.
+* **Horizontal Scaling**: Validated the solution by scaling the package diagram horizontally: added `example2.cpp` (`B3`) positioned to the right of `example.cpp` (`B2`) using the same relative positioning schema.
+* **Folder fitting**: Extended folder `A`'s fitting range to `fit=(B) (B2) (B3)`. Both files (`B2` and `B3`) were restored to the custom orange dog-ear shape.
+
 ## 2026-05-25 (Monday)
 
 ### Entries
+
+#### 20:05 - UML Activity Diagram Action Block
+Converted node `B2` from a custom file shape to a UML action block (rounded rectangle) using TikZ's `rounded corners=8pt` style. Styled it with a blue border (`draw=blue!80!black`) and a light blue fill (`fill=blue!10`), aligning the action name to the top-left corner.
 
 #### 19:50 - Nesting Multiple File Shapes in a Folder
 Tested layout scalability by adding a second document node `B2` (`example.cpp`) positioned to the right of `B` using `right=of B`.
